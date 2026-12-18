@@ -1,0 +1,338 @@
+[
+  {
+    "kind": "remove",
+    "name": "#1",
+    "at": 1167,
+    "len": 4244
+  },
+  {
+    "kind": "remove",
+    "name": "m02a",
+    "at": 75495,
+    "len": 357
+  },
+  {
+    "kind": "remove",
+    "name": "wf-note-append-remove",
+    "at": 111310,
+    "len": 218
+  },
+  {
+    "kind": "replace",
+    "name": "ZH_ROLE-inline-20-24",
+    "at": 127675,
+    "len": 8411
+  },
+  {
+    "kind": "replace",
+    "name": "ZH_ROLE-inline-25-31",
+    "at": 136118,
+    "len": 12916
+  },
+  {
+    "kind": "remove",
+    "name": "m02b",
+    "at": 164794,
+    "len": 390
+  },
+  {
+    "kind": "remove",
+    "name": "#20",
+    "at": 165934,
+    "len": 44492
+  },
+  {
+    "kind": "remove",
+    "name": "#21",
+    "at": 210853,
+    "len": 9700
+  },
+  {
+    "kind": "remove",
+    "name": "#21",
+    "at": 220917,
+    "len": 1269
+  },
+  {
+    "kind": "remove",
+    "name": "#22",
+    "at": 224110,
+    "len": 16994
+  },
+  {
+    "kind": "remove",
+    "name": "#22",
+    "at": 241249,
+    "len": 339
+  },
+  {
+    "kind": "remove",
+    "name": "#22",
+    "at": 241782,
+    "len": 367
+  },
+  {
+    "kind": "remove",
+    "name": "#22",
+    "at": 242368,
+    "len": 296
+  },
+  {
+    "kind": "remove",
+    "name": "#22",
+    "at": 242761,
+    "len": 556
+  },
+  {
+    "kind": "remove",
+    "name": "#23",
+    "at": 243670,
+    "len": 455
+  },
+  {
+    "kind": "remove",
+    "name": "#24",
+    "at": 244497,
+    "len": 15014
+  },
+  {
+    "kind": "remove",
+    "name": "#25",
+    "at": 259907,
+    "len": 9025
+  },
+  {
+    "kind": "remove",
+    "name": "#26",
+    "at": 269339,
+    "len": 4588
+  },
+  {
+    "kind": "remove",
+    "name": "#27",
+    "at": 274353,
+    "len": 15101
+  },
+  {
+    "kind": "remove",
+    "name": "#28",
+    "at": 289781,
+    "len": 669
+  },
+  {
+    "kind": "remove",
+    "name": "m02c",
+    "at": 290914,
+    "len": 390
+  },
+  {
+    "kind": "replace",
+    "name": "R0551-replace",
+    "at": 170645,
+    "len": 3230
+  },
+  {
+    "kind": "replace",
+    "name": "#30-replace",
+    "at": 234330,
+    "len": 686
+  },
+  {
+    "kind": "remove",
+    "name": "#31",
+    "at": 358616,
+    "len": 513
+  },
+  {
+    "kind": "remove",
+    "name": "#32",
+    "at": 359620,
+    "len": 940
+  },
+  {
+    "kind": "remove",
+    "name": "#33",
+    "at": 371040,
+    "len": 1029
+  },
+  {
+    "kind": "remove",
+    "name": "#34",
+    "at": 402341,
+    "len": 1692
+  },
+  {
+    "kind": "remove",
+    "name": "#35",
+    "at": 404376,
+    "len": 1357
+  },
+  {
+    "kind": "remove",
+    "name": "#36",
+    "at": 412002,
+    "len": 5206
+  },
+  {
+    "kind": "remove",
+    "name": "#37",
+    "at": 420030,
+    "len": 110487
+  },
+  {
+    "kind": "remove",
+    "name": "#38",
+    "at": 531067,
+    "len": 24622
+  },
+  {
+    "kind": "remove",
+    "name": "#39",
+    "at": 558061,
+    "len": 11791
+  },
+  {
+    "kind": "remove",
+    "name": "#40",
+    "at": 569918,
+    "len": 13338
+  },
+  {
+    "kind": "remove",
+    "name": "#41",
+    "at": 583326,
+    "len": 13193
+  },
+  {
+    "kind": "remove",
+    "name": "#42",
+    "at": 596587,
+    "len": 9211
+  },
+  {
+    "kind": "remove",
+    "name": "#43",
+    "at": 605897,
+    "len": 14153
+  },
+  {
+    "kind": "remove",
+    "name": "#44",
+    "at": 620136,
+    "len": 13490
+  },
+  {
+    "kind": "remove",
+    "name": "#45",
+    "at": 633681,
+    "len": 13006
+  },
+  {
+    "kind": "remove",
+    "name": "#46",
+    "at": 646748,
+    "len": 12334
+  },
+  {
+    "kind": "remove",
+    "name": "#47",
+    "at": 659155,
+    "len": 15505
+  },
+  {
+    "kind": "remove",
+    "name": "#48",
+    "at": 674746,
+    "len": 10949
+  },
+  {
+    "kind": "remove",
+    "name": "#49",
+    "at": 685755,
+    "len": 14562
+  },
+  {
+    "kind": "remove",
+    "name": "#50",
+    "at": 700383,
+    "len": 10097
+  },
+  {
+    "kind": "remove",
+    "name": "#51",
+    "at": 710567,
+    "len": 16443
+  },
+  {
+    "kind": "remove",
+    "name": "#52",
+    "at": 727095,
+    "len": 13217
+  },
+  {
+    "kind": "remove",
+    "name": "#53",
+    "at": 740372,
+    "len": 13343
+  },
+  {
+    "kind": "remove",
+    "name": "#54",
+    "at": 753781,
+    "len": 9591
+  },
+  {
+    "kind": "remove",
+    "name": "#55",
+    "at": 763373,
+    "len": 147293
+  },
+  {
+    "kind": "remove",
+    "name": "#57",
+    "at": 912072,
+    "len": 5622
+  },
+  {
+    "kind": "remove",
+    "name": "#58",
+    "at": 917971,
+    "len": 1348
+  },
+  {
+    "kind": "replace",
+    "name": "#66-replace",
+    "at": 313643,
+    "len": 50317
+  },
+  {
+    "kind": "remove",
+    "name": "#67",
+    "at": 973470,
+    "len": 1168
+  },
+  {
+    "kind": "remove",
+    "name": "#68",
+    "at": 977246,
+    "len": 499
+  },
+  {
+    "kind": "remove",
+    "name": "#69",
+    "at": 977889,
+    "len": 2014
+  },
+  {
+    "kind": "replace",
+    "name": "#70-replace",
+    "at": 370305,
+    "len": 7546
+  },
+  {
+    "kind": "remove",
+    "name": "#71",
+    "at": 981757,
+    "len": 3649
+  }
+]

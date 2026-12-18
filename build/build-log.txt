@@ -1,0 +1,55 @@
+linkSharedRefs: da noi 2524 phan tu (khong khop 0, thieu nguon 0).
+nap xong: CONTENT typing=131, vocab=423, grammar=161, reading=194, listening=256, speaking=168, writing=159, trial=16, roleplay=91, listeningPlus=164, writingDrills=94, zeroTest=6, zhVocab=441, readingMock=21
+nap xong: globals 367 ten; mutations: repVocab=79, rep20=277, patch=2382, greetCards=20, tcMockLPre=10, maps21=171, maps22=62, zhGrammarS4=5, repRead=34, lpSection=9, storyVi53=96, storyVi55=23, fixIpa58=13, zhRoleTopics=39
+preload why fix: 2730 gia tri why/whyOrig/whyU7 viet san da nap (M02 se bo qua nhung cau nay).
+propagate why: lan 0 cau CONTENT tu EXPAND (multi-match 0, no-match 0).
+capture xong: 1091 region dien generic; rawCanon + rawPrefix da ghi.
+replay: slice u7n-defs OK
+replay: slice m02a OK
+replay: #1 greet OK (oldCards 20, set24 <- GREET_CARDS, set422.cards === OLD_CARDS)
+replay: slice m02b OK
+replay: #20 REP OK (applied 276, noop 1 — [111,19] banquet, dung nhu validator)
+replay: #21 maps OK (gramReview ap 43/43, vocabTopic 85, typingChBand 13)
+replay: #22 maps OK (canRoadmap 13 band, pronFix 11 band, typingRoadmap 30 muc, INF dat)
+replay: slice m23 OK
+replay: #24 zh-grammar-s4 OK (5 muc: s4-suiran/budan/ruguo/ba/bei)
+replay: #25 repRead OK (applied 34/34, noop 0)
+replay: #26 repVocab OK (guard qua 20/20, fail 0, pushOld them 20 the)
+replay: #27 repVocab OK (guard qua 59/59, fail 0, pushOld them 0 the)
+replay: slice m28 OK
+replay: slice m02c OK
+replay: TC_MOCK merge/part/byPart OK (L 100 sinh + kiem tra sinh, R 100 cross-check JSON; TP_MOCK2 50/50/4, MOCK3 linked)
+replay: slice m30rot OK
+replay: #30 rot OK (ZH 52/51/45 xoay, duoi khoi phuc)
+replay: slice m31 OK
+replay: #32 lpSection OK (doi 9 muc sang Section 3)
+replay: slice m33 OK
+replay: slice m34 OK
+replay: slice m35 OK
+replay: slice m36 OK
+replay: storyVi53 OK (gan translation 96/96 bai doc)
+replay: storyVi55 OK (gan translation 23/23 bai doc)
+replay: patch #39,#40,#41,#42,#43,#44,#45,#46,#47,#48,#49,#50,#51,#52,#53,#54,#55 OK (2355 muc; ADD 5017, NOOP 4, OVERWRITE 0, wordGuardFail 0)
+replay: slice m57 OK
+replay: #58 fixIpa OK (sua 13 the)
+replay: slice m66 OK
+replay: #67 zhRoleTopics OK (gan topic 39 record)
+replay: slice m68 OK
+replay: patch #69 OK (7 muc; ADD 14, NOOP 0, OVERWRITE 0, wordGuardFail 0)
+replay: patch #71 OK (20 muc; ADD 40, NOOP 0, OVERWRITE 0, wordGuardFail 0)
+replay: #69/#70/#71 OK
+assert sau replay: PASS (CONTENT 2325; vocab 8552; zhVocab 9649; TC 5473; TP 1612; why 974/810; TC_OPT4 429; sharing OK)
+content.js: bytes 2439399 md5 194cc4b4620148bcb5bcb0c0ff305a60
+  truncate fallback positional: R0224 path [0,"quiz"]
+  truncate fallback positional: R0224 path [1,"quiz"]
+  truncate fallback positional: R0224 path [2,"quiz"]
+  truncate fallback positional: R0224 path [3,"quiz"]
+  truncate fallback positional: R0224 path [4,"quiz"]
+  truncate fallback positional: R0224 path [0,"quiz"]
+  truncate fallback positional: R0224 path [1,"quiz"]
+  truncate fallback positional: R0224 path [2,"quiz"]
+  truncate fallback positional: R0224 path [3,"quiz"]
+  truncate fallback positional: R0224 path [4,"quiz"]
+content-new.js: bytes 21803498 md5 48fbc7c3ffbbb678bec5d631a49ab036
+regions: unchanged(leaf-template) 786, changed(fresh) 305 (leaves 273204, restore 755)
+vm check: ca 2 file nap duoc (content-new.js chay het, khong throw)
