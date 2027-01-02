@@ -141,9 +141,11 @@ check("D4 t5DueCount().cards = t5DueCards().length; dueCountAll('t5').cards khop
   ev("dueCountAll('t5').cards") === ev("t5DueCards().length") &&
   ev("dueCountAll('t5').total") === ev("dueCountAll('t5').hard") + ev("dueCountAll('t5').cards") + ev("dueCountAll('t5').pron"),
   JSON.stringify(ev("dueCountAll('t5')")));
-check("D5 the t5 box>=5 duoc dem 'da thuoc' (t5KnownCount), the EN box 5 khong dem",
+check("D5 chi the t5 da tot nghiep (done) moi dem 'da thuoc' (t5KnownCount); SUA 03/01 v351: P0-1 — box 5 chua tot nghiep khong dem, the done dem (EN box 5 cung khong dem)",
   (function () {
     ev("state.cards['t5:v0:2']={box:5,due:'2000-01-01'}; state.cards['s0:1']={box:5,due:'2000-01-01'};");
+    if (ev("t5KnownCount()") !== 0) return false;
+    ev("state.cards['t5:v0:2']={box:7,done:true,due:'2000-01-01'};");
     return ev("t5KnownCount()") === 1 && ev("trackKnownCards89()") >= 0;
   })(), "t5Known=" + ev("t5KnownCount()"));
 check("D6 t5FreshCards: the da gap khong con la the moi (211 - so the da gap) (SUA 23/12 v315 W3-E: 177->180; SUA 25/12 v317 W2-L5: 180->195; SUA 31/12 W2-L7/L8: 195->211)",

@@ -355,8 +355,8 @@ function q(w, sel) { return w.document.querySelector(sel); }
 /* SUA 07/12 v286: câu cổng cũ (3 lần) -> câu mới (2 lần) do đổi cổng 80% theo fix_G5_E.md */
   
     countIn(htmlSrc, "Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ.") === 2);
-  check("bất biến (e5): dòng band còn 3",
-    countIn(htmlSrc, "Band ước lượng, chỉ để tham khảo") === 3);
+  check("bất biến (e5): dòng band còn 2; SUA 03/01 v351: bo dong Band uoc luong o ket qua bai kiem tra chuong (P0-5)",
+    countIn(htmlSrc, "Band ước lượng, chỉ để tham khảo") === 2);
   check("bất biến (e6): 'Sang bước gõ' còn 0 (v120)",
     countIn(htmlSrc, "Sang bước gõ") === 0);
   /* v267 S-1: luật HUD 1 dòng v74 (nghĩa ở HUD) bị thay bằng pill canvas trên đầu rồng — comment v74 cũ đã bỏ cùng code cắt. */

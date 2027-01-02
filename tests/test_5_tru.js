@@ -98,7 +98,7 @@ console.log("\n== C: logic, chuẩn quốc tế, nâng cao ==");
   check("C1 bản đồ 18 chặng (SUA 23/12 v315 F5b P2-S2-13: +4 chặng đệm/nâng cao; SUA 20/11 v225: +1 chương Band 8,5 mới)", w.eval("RB_CHAPTER_MAP.length") === 18, "found " + w.eval("RB_CHAPTER_MAP.length"));
   /* ROADMAP-N7 (28/10/2026): 11 -> 12 loai buoc (them On xen ke). */
   check("C2 mỗi chương đủ 12 loại bước (RB_CH_STEP_TYPES; ROADMAP-N7 them On xen ke)", w.eval("RB_CH_STEP_TYPES.length") === 12);
-  check("C3 SRS đúng lịch 1-3-7-14-30", JSON.stringify(w.eval("RB_INTERVALS")) === JSON.stringify([1, 3, 7, 14, 30]));
+  check("C3 SRS đúng lịch 1-3-7-14-30-60-120; SUA 03/01 v351: lich on gian cach mo rong 5 nac -> 7 nac + on bao tri (P0-1/P0-2)", JSON.stringify(w.eval("RB_INTERVALS")) === JSON.stringify([1, 3, 7, 14, 30, 60, 120]));
   check("C4 nhãn 'Máy ước lượng' có trong web", htmlSrc.includes("Máy ước lượng"));
   check("C5 band ước lượng ghi rõ chỉ tham khảo (dòng RB_BAND_NOTE trong content-new.js — v106 rút 1 dòng)",
     (htmlSrc + contentNewSrc + contentSrc).includes("Band ước lượng, chỉ để tham khảo"));

@@ -117,7 +117,7 @@ console.log("\n== Suite T: kiem tra cuoi chuong ==");
   const q0 = w.eval("curLesson.qs[0]");
   const wrongI = q0.a === 0 ? 1 : 0;
   click(w, '.q-opt[data-i="' + wrongI + '"]');
-  check("T2 tra loi sai: dap an dung to sang, loi giai hien, cau vao So loi sai (quiz:chapterTest:Band 0:0), chua cong diem", txt(w, "#quizWhy").includes("Đáp án đúng:") && txt(w, "#quizWhy").includes((q0.o || q0.options)[q0.a]) && w.eval("runWrong").indexOf(0) >= 0 && hardKeys(w).indexOf("quiz:chapterTest:Band 0:0") >= 0);
+  check("T2 tra loi sai (SUA 03/01 v351: feedback tre P0-6 — bai kiem tra chuong mode phase: chi ghi nhan, dap an + giai thich o cuoi bai; cau van vao So loi sai, chua cong diem)", txt(w, "#quizWhy").includes("Đã ghi nhận câu trả lời") && !txt(w, "#quizWhy").includes("Đáp án đúng:") && w.eval("runWrong").indexOf(0) >= 0 && hardKeys(w).indexOf("quiz:chapterTest:Band 0:0") >= 0);
   click(w, "#quizNext");
   for (let qi = 1; qi < 30; qi++) { const q = w.eval("curLesson.qs[curLesson.qi||0]"); const opts = q.o || q.options; if (opts) { click(w, '.q-opt[data-i="' + q.a + '"]'); } else { const inp = w.document.querySelector("#quizInp"); if (!inp) throw new Error("khong thay #quizInp o cau " + qi); inp.value = String(q.answer).split("|")[0]; inp.dispatchEvent(new w.Event("input", { bubbles: true })); click(w, "#quizSend"); } click(w, "#quizNext"); }
   const b = bodyTxt(w);

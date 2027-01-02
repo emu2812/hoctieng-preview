@@ -173,7 +173,7 @@ check("SUA 31/12 v332: cn 502->506 do +4 muc ngu phap moi A13 (g58/g59/g325/g326
 {
   const nc = stripBlockComments(htmlSrc);
   check("J2 index.html (da boc comment): 0 'tầng 1/2/3'", !/tầng 1|tầng 2|tầng 3/.test(nc));
-  check("J3 index.html (da boc comment): 0 'quỹ đạo', 0 'YIN'", !/quỹ đạo/.test(nc) && !/YIN/.test(nc));
+  check("J3 index.html (da boc comment): 0 'quỹ đạo', 0 'YIN' (tu doc lap — RB_ZH_PINYIN_PASS chua YIN la hang so, khong phai tu 'YIN'; SUA 03/01 v351: P0-5 tach hang RB_ZH_PINYIN_PASS)", !/quỹ đạo/.test(nc) && !/\bYIN\b/.test(nc));
   const srsHits = (nc.match(/SRS/g) || []).length;
   const srsLines = nc.split("\n").filter(l => l.includes("SRS"));
   check("J4 'SRS' trong index.html chi la ten ham saveWordToSRS (4 cho, khong text hoc)", srsHits === 4 && srsLines.every(l => l.includes("saveWordToSRS")));

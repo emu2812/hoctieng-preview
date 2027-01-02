@@ -54,8 +54,8 @@ async function main() {
   w.eval("lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({type:'vocab', setIdx:0})");
   const vis = visText(w.document.querySelector("#app"));
   check("E0 (v120) the tu KHONG con hien 'Nấc nhớ' (chan the da bo — tien do chuyen len thanh tren .vk-progress)", !vis.includes("Nấc nhớ") && !!w.document.querySelector(".vk-progress"), vis.slice(0, 300));
-  check("E1 (v120) giai thich 'Nấc nhớ' van o Thuat ngu trong Huong dan (RB_GLOSSARY); tren the khong con dong 'Nấc nhớ: 0/5'",
-      !vis.includes("Nấc nhớ: 0/5") && contentNewSrc.includes("Mỗi thẻ từ có 5 nấc nhớ, đúng thì lên nấc, đủ 5 nấc là thuộc hẳn."), vis.slice(0, 400));
+  check("E1 (v120) giai thich 'Nấc nhớ' van o Thuat ngu trong Huong dan (RB_GLOSSARY); tren the khong con dong 'Nấc nhớ: 0/7'; SUA 03/01 v351: 5 nac -> 7 nac + on bao tri (P0-1/P0-2)",
+      !vis.includes("Nấc nhớ: 0/7") && contentNewSrc.includes("Mỗi thẻ từ có 7 nấc nhớ, đúng thì lên nấc; đủ 7 nấc rồi trả lời đúng khi tới hạn ôn bảo trì (120 ngày) thì thuộc hẳn. Từ nấc 5 trở đi là ôn bảo trì (30 → 60 → 120 ngày)."), vis.slice(0, 400));
   console.log("\nTỔNG: " + pass + " PASS, " + fail + " FAIL");
   if (fail) { console.log("FAILURES: " + failures.join(" | ")); process.exit(1); }
   process.exit(0);

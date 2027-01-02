@@ -124,8 +124,8 @@ function seedAll(w) {
   // EN: 2 hard den han + 1 the den han = 3; 1 hard + 1 the chua den han.
   goReview(w, "en");
   check("EN seed: the start 'Ôn 4 câu trong phiên trộn' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#reviewStartCard").includes("Ôn 4 câu trong phiên trộn") && txt(w, "#reviewStartCard").includes("Mục phát âm ôn riêng bằng nút"), txt(w, "#reviewStartCard").slice(0, 80)); /* Phat am khong mat: on rieng bang nut "Ôn phát âm này" o duoi, ghi ngay trong the start */
-  check("EN seed: thu tu muc chung dung (v267 WD S-01/S-06/D-04: hero -> So loi sai -> The -> Phat am -> Danh gia qua trinh -> Cai dat on; khong con cum Moc da thi thu)", subseq(h3List(w), ["Ôn 4 câu trong phiên trộn (2 câu lỗi sai + 1 thẻ đến hạn + 1 thẻ mới làm quen)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (2)", "Chưa đến hạn (1)", "Thẻ đến hạn (1)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am da bo (chi hien khi co noi dung that) */
-  check("EN seed: hang doi 'Hôm nay: 4 câu trong phiên trộn (…) + 1 thẻ mới làm quen' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#reviewMix").includes("Hôm nay: 4 câu trong phiên trộn (2 câu lỗi sai + 1 thẻ đến hạn + 1 thẻ mới làm quen)") && txt(w, "#reviewMix").includes("1 thẻ mới làm quen"), txt(w, "#reviewMix").slice(0, 120));
+  check("EN seed: thu tu muc chung dung (v267 WD S-01/S-06/D-04: hero -> So loi sai -> The -> Phat am -> Danh gia qua trinh -> Cai dat on; khong con cum Moc da thi thu)", subseq(h3List(w), ["Ôn 4 câu trong phiên trộn (2 câu lỗi sai + 1 thẻ đến hạn + 1 thẻ mới làm quen · 2 câu gõ)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (2)", "Chưa đến hạn (1)", "Thẻ đến hạn (1)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am da bo (chi hien khi co noi dung that) */
+  check("EN seed: hang doi 'Hôm nay: 4 câu trong phiên trộn (…) + 1 thẻ mới làm quen' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#reviewMix").includes("Hôm nay: 4 câu trong phiên trộn (2 câu lỗi sai + 1 thẻ đến hạn + 1 thẻ mới làm quen · 2 câu gõ)") && txt(w, "#reviewMix").includes("1 thẻ mới làm quen"), txt(w, "#reviewMix").slice(0, 120));
   check("EN seed: muc den han co EN-Q1 + EN-Q2, chua den han co EN-Q3", txt(w, "#app").includes("EN-Q1") && txt(w, "#app").includes("EN-Q2") && txt(w, "#app").includes("EN-Q3"));
   // ZH: 2 den han (quiz + the kho), 1 chua den han.
   goReview(w, "zh");
@@ -134,28 +134,28 @@ function seedAll(w) {
   check("ZH seed: hang doi 'Hôm nay: 3 câu trong phiên trộn (…) + 1 thẻ mới làm quen' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#reviewMix").includes("Hôm nay: 3 câu trong phiên trộn (2 câu lỗi sai + 1 thẻ mới làm quen)") && txt(w, "#reviewMix").includes("1 thẻ mới làm quen"), txt(w, "#reviewMix").slice(0, 120));
   check("ZH seed: muc den han co ZH-Q1 + hang 'Thẻ đang ôn' (D4 v103: the dang on tach khoi cau sai that; the kho khong lo mat chu truoc buoi on, dung thiet ke v89), chua den han co ZH-Q2", txt(w, "#app").includes("ZH-Q1") && txt(w, "#app").includes("Thẻ đang ôn") && txt(w, "#app").includes("ZH-Q2") && !txt(w, "#app").includes("你"));
   check("ZH seed: lich su thi thu co HSKK + chua co moc thi thu (v267 WD: nam trong Nhiem vu thuc chien / Danh gia qua trinh, khong con cum Moc da thi thu rieng)", txt(w, "#app").includes("Luyện HSKK") && txt(w, "#app").includes("Chưa có mốc thi thử nào"));
-  // TC: 2 hard den han (Q1 + Q3 cu khong truong) + 2 the den han (box2 + box0 — v103 P2.8: box 0 cung tinh den han nhu EN) = 4; 2 hard chua den han.
+  // TC: 2 hard den han (Q1 + Q3 cu khong truong) + 3 the den han (box2 + box0 + box5 bao tri — v103 P2.8: box 0 cung tinh den han nhu EN; SUA 03/01 v351: box 5 chua tot nghiep gio den han (P0-1)) = 5; 2 hard chua den han.
   goReview(w, "tc");
-  check("TC seed: the start 'Ôn 5 câu trong phiên trộn' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#tcReviewStartCard").includes("Ôn 5 câu trong phiên trộn"), txt(w, "#tcReviewStartCard").slice(0, 80));
-  check("TC seed: thu tu muc chung dung (v267 WD: hero -> So loi sai -> The -> Phat am -> Cum da luu -> Danh gia qua trinh -> Cai dat on)", subseq(h3List(w), ["Ôn 5 câu trong phiên trộn (2 câu lỗi sai + 2 thẻ đến hạn + 1 thẻ mới làm quen)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (2)", "Chưa đến hạn (2)", "Thẻ đến hạn (2)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am / Cum da luu da bo */
-  check("TC seed: hang doi 'Hôm nay: 5 câu trong phiên trộn (…) + 1 thẻ mới làm quen' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#reviewMix").includes("Hôm nay: 5 câu trong phiên trộn (2 câu lỗi sai + 2 thẻ đến hạn + 1 thẻ mới làm quen)") && txt(w, "#reviewMix").includes("1 thẻ mới làm quen"), txt(w, "#reviewMix").slice(0, 140));
+  check("TC seed: the start 'Ôn 6 câu trong phiên trộn' (SUA 23/12 v315 W1-D REVIEW-01); SUA 03/01 v351: 5 -> 6 cau (the box 5 bao tri den han, P0-1)", txt(w, "#tcReviewStartCard").includes("Ôn 6 câu trong phiên trộn"), txt(w, "#tcReviewStartCard").slice(0, 80));
+  check("TC seed: thu tu muc chung dung (v267 WD: hero -> So loi sai -> The -> Phat am -> Cum da luu -> Danh gia qua trinh -> Cai dat on)", subseq(h3List(w), ["Ôn 6 câu trong phiên trộn (2 câu lỗi sai + 3 thẻ đến hạn + 1 thẻ mới làm quen)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (2)", "Chưa đến hạn (2)", "Thẻ đến hạn (3)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am / Cum da luu da bo */
+  check("TC seed: hang doi 'Hôm nay: 5 câu trong phiên trộn (…) + 1 thẻ mới làm quen' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#reviewMix").includes("Hôm nay: 6 câu trong phiên trộn (2 câu lỗi sai + 3 thẻ đến hạn + 1 thẻ mới làm quen)") && txt(w, "#reviewMix").includes("1 thẻ mới làm quen"), txt(w, "#reviewMix").slice(0, 140));
   check("TC seed: muc den han co TC-Q1 + TC-Q3, chua den han co TC-Q2 + TC-Q4", ["TC-Q1", "TC-Q2", "TC-Q3", "TC-Q4"].every(s => txt(w, "#app").includes(s)));
   check("TC seed: muc cu khong truong SM-2 duoc chuan hoa (hien 'Đã sai 1 lần')", txt(w, "#app").includes("Đã sai 1 lần"));
-  // TP: 1 hard den han (Q3 cu) + 1 the den han (box0 — v103 P2.8: box 0 cung tinh den han nhu EN) = 2; 2 hard chua den han.
+  // TP: 1 hard den han (Q3 cu) + 2 the den han (box0 + box5 bao tri — v103 P2.8: box 0 cung tinh den han nhu EN; SUA 03/01 v351: box 5 chua tot nghiep gio den han (P0-1)) = 3; 2 hard chua den han.
   goReview(w, "tp");
-  check("TP seed: the start 'Ôn 2 câu trong phiên trộn' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#tpReviewStartCard").includes("Ôn 2 câu trong phiên trộn"), txt(w, "#tpReviewStartCard").slice(0, 80));
-  check("TP seed: thu tu muc chung dung (v267 WD: hero -> So loi sai -> The -> Phat am -> Cum da luu -> Danh gia qua trinh -> Cai dat on)", subseq(h3List(w), ["Ôn 2 câu trong phiên trộn (1 thẻ đến hạn + 1 thẻ mới làm quen)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (1)", "Chưa đến hạn (2)", "Thẻ đến hạn (1)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am / Cum da luu da bo */
-  check("TP seed: co muc The den han (1 the box0)", h3List(w).some(h => h === "Thẻ đến hạn (1)"));
+  check("TP seed: the start 'Ôn 3 câu trong phiên trộn' (SUA 23/12 v315 W1-D REVIEW-01); SUA 03/01 v351: 2 -> 3 cau (the box 5 bao tri den han, P0-1)", txt(w, "#tpReviewStartCard").includes("Ôn 3 câu trong phiên trộn"), txt(w, "#tpReviewStartCard").slice(0, 80));
+  check("TP seed: thu tu muc chung dung (v267 WD: hero -> So loi sai -> The -> Phat am -> Cum da luu -> Danh gia qua trinh -> Cai dat on)", subseq(h3List(w), ["Ôn 3 câu trong phiên trộn (2 thẻ đến hạn + 1 thẻ mới làm quen)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (1)", "Chưa đến hạn (2)", "Thẻ đến hạn (2)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am / Cum da luu da bo */
+  check("TP seed: co muc The den han (2 the: box0 + box5 bao tri; SUA 03/01 v351: box 5 chua tot nghiep gio den han (P0-1))", h3List(w).some(h => h === "Thẻ đến hạn (2)"));
   check("TP seed: muc den han co TP-Q3, chua den han co TP-Q1 + TP-Q2", ["TP-Q1", "TP-Q2", "TP-Q3"].every(s => txt(w, "#app").includes(s)));
   // C. So den han theo track (hoi thang ham dung chung).
-  const want = { en: 3, zh: 2, tc: 4, tp: 2 }; // v103: TC/TP tinh ca the box 0 den han
+  const want = { en: 3, zh: 2, tc: 5, tp: 3 }; // v103: TC/TP tinh ca the box 0 den han; SUA 03/01 v351: +1 the box 5 bao tri moi track (P0-1)
   Object.keys(want).forEach(tr => {
     const n = w.eval("state.track='" + tr + "'; trackDueCount90()");
     check(tr.toUpperCase() + ": trackDueCount90() = " + want[tr] + " (rieng track, khong lay so EN)", n === want[tr], "got " + n);
   });
   // D. Lo trinh rieng TC: dueCount la so den han (3), khong phai tong loi (4).
   const ppTc = w.eval("buildPersonalPath89('tc')");
-  check("TC: buildPersonalPath89 dueCount = 4 (den han), khong phai 4 (tong loi)", ppTc && ppTc.dueCount === 4, "got " + (ppTc && ppTc.dueCount));
+  check("TC: buildPersonalPath89 dueCount = 5 (den han), khong phai 4 (tong loi); SUA 03/01 v351: +1 the box 5 bao tri (P0-1)", ppTc && ppTc.dueCount === 5, "got " + (ppTc && ppTc.dueCount));
   // E. Nhac push hien dung so tung track.
   w.eval("state.push = {enabled: true, time: '20:00', types: {srs: true, path: false, checkin: false}};");
   Object.keys(want).forEach(tr => {
@@ -226,17 +226,17 @@ function seedAll(w) {
   check("TP judge: sai lai thi fails 2, hen ngay mai", r && r.done === false && w.eval("state.tpHard.filter(function(h){return h.q==='TP-J2';})[0].fails") === 2 && w.eval("state.tpHard.filter(function(h){return h.q==='TP-J2';})[0].due") === tomorrow);
   r = w.eval("tpHardJudge90('g0','TP-J3',true)");
   check("TP judge: dung truoc han thi khong tinh", r === null);
-  // The TC/TP: the box 2 khong ngay hen coi nhu den han; box 5 khong den han.
+  // The TC/TP: the box 2 khong ngay hen coi nhu den han; box 5 (bao tri, chua tot nghiep) cung den han (SUA 03/01 v351: P0-1).
   const tcV = w.eval("tcFlatOrder().filter(function(id){var m=tcStepMeta(id);return m&&m.kind==='vocab';})[0]");
   w.eval("state.tcCardBox = {}; state.tcCardBox['" + tcV + ":0'] = 2; state.tcCardBox['" + tcV + ":1'] = 5; state.tcCardDue = {};");
-  check("TC the: box 2 khong ngay hen thi den han (1 the)", w.eval("tcDueCards90().length") === 1, "got " + w.eval("tcDueCards90().length"));
+  check("TC the: box 2 khong ngay hen thi den han + box 5 bao tri den han (2 the); SUA 03/01 v351: P0-1", w.eval("tcDueCards90().length") === 2, "got " + w.eval("tcDueCards90().length"));
   check("TC the: box 0 la the moi (fresh > 0)", w.eval("tcFreshCards90().length") > 0, "got " + w.eval("tcFreshCards90().length"));
 })();
 
 // ---------- J. sw.js ----------
 (function () {
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356; SUA 02/01 v346: cache v356->v357; SUA 02/01 v347: cache v357->v358; SUA 02/01 v349: cache v358->v359; SUA 02/01 v350: cache v359->v360", sw.includes('CACHE_VERSION = "ielts-cache-v360"'));
+  check("sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356; SUA 02/01 v346: cache v356->v357; SUA 02/01 v347: cache v357->v358; SUA 02/01 v349: cache v358->v359; SUA 02/01 v350: cache v359->v360; SUA 03/01 v351: cache v360->v361", sw.includes('CACHE_VERSION = "ielts-cache-v361"'));
 })();
 
 console.log("\n" + total + " checks, " + fails + " FAIL");

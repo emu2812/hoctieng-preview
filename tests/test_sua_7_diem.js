@@ -94,7 +94,7 @@ console.log("\n== P1: On tap ==");
   const btn = w.document.querySelector("#reviewStartBtn");
   check("P1a co muc den han: co nut chinh 'Bắt đầu buổi ôn'", !!btn && btn.classList.contains("btn-primary") && btn.textContent.includes("Bắt đầu buổi ôn"));
   if (btn) btn.click();
-  check("P1b bam nut chinh: vao thang phien on tron reviewSession", w.eval("curLesson") && w.eval("curLesson.type") === "reviewSession" && (txt(w, "#app") || "").includes("Buổi ôn trộn") && qa(w, ".q-opt").length > 0);
+  check("P1b bam nut chinh: vao thang phien on tron reviewSession (SUA 03/01 v351: P0-4 — phien 1 cau thi cau duy nhat doi sang cau go, khong co .q-opt ma co #quizInp)", w.eval("curLesson") && w.eval("curLesson.type") === "reviewSession" && (txt(w, "#app") || "").includes("Buổi ôn trộn") && (qa(w, ".q-opt").length > 0 || !!w.document.querySelector("#quizInp")));
 }
 {
   const { w } = loadWindow();

@@ -76,7 +76,7 @@ check("V12 ghi chu bien dieu >=90 cho", (cnSrc.match(/Chú thích biến điệu
   "n=" + (cnSrc.match(/Chú thích biến điệu/g) || []).length);
 
 // ---------- V15: due-gate 3 hàm ----------
-check("V15 RB_INTERVALS [1,3,7,14,30]", JSON.stringify(w.RB_INTERVALS) === "[1,3,7,14,30]");
+check("V15 RB_INTERVALS [1,3,7,14,30,60,120]; SUA 03/01 v351: lich on gian cach mo rong 5 nac -> 7 nac + on bao tri (P0-1/P0-2)", JSON.stringify(w.RB_INTERVALS) === "[1,3,7,14,30,60,120]");
 {
   const t = w.todayStr();
   w.state.hard = { "t270": { streak: 0, level: 0, fails: 1 } };

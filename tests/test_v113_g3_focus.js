@@ -287,7 +287,7 @@ function countInFile(needle) { return htmlSrc.split(needle).length - 1; }
 /* SUA 07/12 v286: câu cổng cũ (3 lần) -> câu mới (2 lần) do đổi cổng 80% theo fix_G5_E.md */
   
   check("count: dong cong (cau moi) = 2 (SUA v306 (b))", countInFile("Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ.") === 2, "n=" + countInFile("Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ."));
-  check("count: dong band = 3", countInFile("Band ước lượng, chỉ để tham khảo") === 3, "n=" + countInFile("Band ước lượng, chỉ để tham khảo"));
+  check("count: dong band = 2; SUA 03/01 v351: bo dong Band uoc luong o ket qua bai kiem tra chuong (P0-5)", countInFile("Band ước lượng, chỉ để tham khảo") === 2, "n=" + countInFile("Band ước lượng, chỉ để tham khảo"));
   check("count: 'Sang bước gõ' = 0 (v120)", countInFile("Sang bước gõ") === 0, "n=" + countInFile("Sang bước gõ"));
 
   console.log("G3FIX_SUMMARY pass=" + pass + " fail=" + fail);

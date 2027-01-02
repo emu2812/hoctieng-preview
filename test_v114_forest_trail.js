@@ -184,8 +184,8 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 /* SUA 07/12 v286: câu cổng cũ (3 lần) -> câu mới (2 lần) do đổi cổng 80% theo fix_G5_E.md */
   
     "got " + countIn(htmlSrc, "Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ."));
-  check("bất biến (d5): dòng band còn 3",
-    countIn(htmlSrc, "Band ước lượng, chỉ để tham khảo") === 3);
+  check("bất biến (d5): dòng band còn 2; SUA 03/01 v351: bo dong Band uoc luong o ket qua bai kiem tra chuong (P0-5)",
+    countIn(htmlSrc, "Band ước lượng, chỉ để tham khảo") === 2);
   check("CSS (e1): đường mòn là nét đứt nâu hổ phách",
     /\.path-v::before\{[^}]*repeating-linear-gradient\(to bottom,#B45309/.test(htmlSrc));
   check("CSS (e2): cả 3 ảnh rừng dùng làm nền dải (rung-1/2/3.jpg)",
@@ -193,8 +193,8 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
   check("CSS (e3): ảnh rừng đã có trong precache sw.js (offline vẫn thấy rừng)",
     fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("assets/ronglua/rung-1.jpg") >= 0
     && fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("assets/ronglua/rung-3.jpg") >= 0);
-  check("cache (e4): sw.js đã bump ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356; SUA 02/01 v346: cache v356->v357; SUA 02/01 v347: cache v357->v358; SUA 02/01 v349: cache v358->v359; SUA 02/01 v350: cache v359->v360",
-    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v360"') >= 0);
+  check("cache (e4): sw.js đã bump ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356; SUA 02/01 v346: cache v356->v357; SUA 02/01 v347: cache v357->v358; SUA 02/01 v349: cache v358->v359; SUA 02/01 v350: cache v359->v360; SUA 03/01 v351: cache v360->v361",
+    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v361"') >= 0);
 
   console.log("----");
   console.log("V114-TRAIL: " + pass + " PASS, " + fail + " FAIL");

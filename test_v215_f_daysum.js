@@ -102,7 +102,7 @@ check("F0.6 du 19 moc v215 (5b) trong index", (htmlSrc.split("v215 (5b)").length
   check("F1.4 wordsSample 5, thua 4", d.wordsSample.length === 5 && d.wordsMore === 4, "more=" + d.wordsMore);
   check("F1.5 reviewed = 2 (the box 2 + the box 5 deu boxDay hom nay)", d.reviewed === 2, "got " + d.reviewed);
   check("F1.6 errNew 2, errFixed 1", d.errNewCount === 2 && d.errFixedCount === 1, JSON.stringify([d.errNewCount, d.errFixedCount]));
-  check("F1.7 srs mai: the 3 (box5 loai) + sai 3 (EN1+ZH1+TC1) + phat am 1 = 7", d.srs.cards === 3 && d.srs.hard === 3 && d.srs.pron === 1 && d.srs.total === 7, JSON.stringify(d.srs));
+  check("F1.7 srs mai: the 4 (box5 bao tri den han; SUA 03/01 v351: P0-1 — the nac 5 chua tot nghiep gio la the bao tri, den han binh thuong) + sai 3 (EN1+ZH1+TC1) + phat am 1 = 8", d.srs.cards === 4 && d.srs.hard === 3 && d.srs.pron === 1 && d.srs.total === 8, JSON.stringify(d.srs));
   check("F1.8 loi chua sua = EN 2 + ZH 2 + TC 1 = 5", d.unFixed === 5, "got " + d.unFixed);
   check("F1.9 phut 25/30, chua dat muc tieu (chi tinh, khong hien)", d.minutes === 25 && d.goal === 30 && d.goalMet === false);
   check("F1.10 khong phai ngay trong", d.empty === false);
@@ -110,7 +110,7 @@ check("F0.6 du 19 moc v215 (5b) trong index", (htmlSrc.split("v215 (5b)").length
   check("F1.11 the hien 'Xong 10 buoc' + 'va 2 muc nua'", h.indexOf("Xong 10 bước") >= 0 && h.indexOf("và 2 mục nữa") >= 0);
   check("F1.12 the hien 'Tu moi hom nay: 9 tu'", h.indexOf("Từ mới hôm nay: 9 từ") >= 0);
   check("F1.13 the hien 'Loi sai hom nay: 2' + 'da sua duoc 1'", h.indexOf("Lỗi sai hôm nay: 2") >= 0 && h.indexOf("đã sửa được 1") >= 0);
-  check("F1.14 the hien 'Ngay mai can on: 7 muc (the tu 3 · cau sai 3 · phat am 1)'", h.indexOf("Ngày mai cần ôn: 7 mục") >= 0 && h.indexOf("thẻ từ 3") >= 0 && h.indexOf("câu sai 3") >= 0 && h.indexOf("phát âm 1") >= 0);
+  check("F1.14 the hien 'Ngay mai can on: 8 muc (the tu 4 · cau sai 3 · phat am 1)'; SUA 03/01 v351: the box 5 bao tri den han (P0-1)", h.indexOf("Ngày mai cần ôn: 8 mục") >= 0 && h.indexOf("thẻ từ 4") >= 0 && h.indexOf("câu sai 3") >= 0 && h.indexOf("phát âm 1") >= 0);
   check("F1.15 the hien 'Con 5 loi chua sua'", h.indexOf("Còn 5 lỗi chưa sửa") >= 0);
   check("F1.16 the co nut on toi nay (reviewSession)", h.indexOf("data-daysum-review") >= 0 && h.indexOf("Ôn lại nhanh tối nay") >= 0);
   check("F1.17 the co nut xem hom qua", h.indexOf('data-daysum-day="yesterday"') >= 0);

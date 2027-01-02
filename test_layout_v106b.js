@@ -67,7 +67,7 @@ function cssTopFor(selectorPart) {
 }
 
 console.log("\n== 0: cache (theo sw.js hien tai v106; day v106b thi bump) ==");
-check("sw.js CACHE_VERSION dang la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356; SUA 02/01 v346: cache v356->v357; SUA 02/01 v347: cache v357->v358; SUA 02/01 v349: cache v358->v359; SUA 02/01 v350: cache v359->v360", swSrc.includes('CACHE_VERSION = "ielts-cache-v360"'));
+check("sw.js CACHE_VERSION dang la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356; SUA 02/01 v346: cache v356->v357; SUA 02/01 v347: cache v357->v358; SUA 02/01 v349: cache v358->v359; SUA 02/01 v350: cache v359->v360; SUA 03/01 v351: cache v360->v361", swSrc.includes('CACHE_VERSION = "ielts-cache-v361"'));
 
 console.log("\n== 1: CSS — hinh hoc cua cac lop dinh (v106c: frame khong dinh) ==");
 check("box-sizing border-box (topbar min-height 66 = cao that 66)", htmlSrc.includes("*{box-sizing:border-box}"));
@@ -147,7 +147,7 @@ check("(a) template 'Sach cu hay ghi:' co dau cach sau </b>", htmlSrc.includes("
   check("(a) render 'Sach cu hay ghi:' giu dau cach sau dau hai cham", p.textContent === "Sách cũ hay ghi: Sách cũ hay ghi chung chung.", JSON.stringify(p.textContent));
 }
 check("(b) RB_CH1_GATE_NEED = 6 (ceil 80% cua 7 buoc)", contentNewSrc.includes("var RB_CH1_GATE_NEED = 6;"));
-check("(b) cong mo dung Math.ceil(... * 0.8) (SUA v274: bien gs doi ten thanh steps — hanh vi khong doi, van ceil(0.8 x tong))", htmlSrc.includes("Math.ceil(steps.length * 0.8)") && htmlSrc.includes("Math.ceil(gateSteps.length * 0.8)"));
+check("(b) cong mo dung Math.ceil(... * RB_GATE_PCT) (SUA v274: bien gs doi ten thanh steps — hanh vi khong doi, van ceil(0.8 x tong); SUA 03/01 v351: 0.8 -> RB_GATE_PCT, gia tri khong doi (P0-5))", htmlSrc.includes("Math.ceil(steps.length * RB_GATE_PCT)") && htmlSrc.includes("Math.ceil(gateSteps.length * RB_GATE_PCT)"));
 check("(b) ceil(7*0.8) = 6 nen '6/7 buoc' chinh la luat 80%", Math.ceil(7 * 0.8) === 6);
 check("(b) dong 'Luat mo' trong than chuong Band 0 ghi dung can 9/11 buoc hoc (SUA 15/12 v303 GAP: #gateRow cu + bieu thuc Math.ceil(ch1WSteps.length * 0.8) DA BO; dong moi trong rbChBody: 'đã xong dc/gateSteps.length bước học, cần need bước (= 80%, chuẩn nội bộ của web)')", htmlSrc.includes("bước học, cần ' + need + ' bước (= 80%, chuẩn nội bộ của web)"));
 

@@ -134,7 +134,7 @@ console.log("\n== D: Meo nho + lich on ==");
   /* SUA 28/10 (L10): danh sach den han test-truoc-hien-sau — KHONG hien meo nho
      (meo co the chua dap an) va khong hien khoang cach lan sau; chi hien ngay + nac + nut on. */
   check("D3 On tap KHONG hien meo nho truoc khi test (chong lo dap an)", !rt.includes("nhớ bằng hình ảnh lớp học"));
-  check("D4 On tap hien ngay den han + nac + nut Bat dau on the nay", rt.includes("Thẻ đến hạn từ ngày " + today) && rt.includes("Nấc 1/5") && rt.includes("Bắt đầu ôn thẻ này"), rt.slice(rt.indexOf("Thẻ đến hạn"), rt.indexOf("Thẻ đến hạn") + 120));
+  check("D4 On tap hien ngay den han + nac + nut Bat dau on the nay; SUA 03/01 v351: nac 1/5 -> 1/7 (P0-1: 7 nac)", rt.includes("Thẻ đến hạn từ ngày " + today) && rt.includes("Nấc 1/7") && rt.includes("Bắt đầu ôn thẻ này"), rt.slice(rt.indexOf("Thẻ đến hạn"), rt.indexOf("Thẻ đến hạn") + 120));
 }
 
 // ---- Suite E: Quiz - mung dap an dung, nhan chuan, thu lai nao ----

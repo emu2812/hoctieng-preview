@@ -107,7 +107,7 @@ function dstr(w, n) { return w.eval("addDaysStr(todayStr(), " + n + ")"); }
     const pronSrs = {};
     syms.slice(0, 3).forEach(s => pronSrs["s:en:" + s] = { track: "en", kind: "sound", sym: s, done: true });
     pronSrs["s:en:" + syms[3]] = { track: "en", kind: "sound", sym: syms[3], done: false };
-    const cards = {}; for (let i = 0; i < 120; i++) cards["s0:" + i] = { box: 5 };
+    const cards = {}; for (let i = 0; i < 120; i++) cards["s0:" + i] = { box: 7, done: true }; /* SUA 03/01 v351: box 5 chua tot nghiep (P0-1: chi done moi tot nghiep) -> fixture the da tot nghiep box 7 + done de giu y nghia huy hieu grad100 */
     const progress = {};
     w.eval("learningSteps().slice(0,4).map(function(s){return s.id;})").forEach(id => progress["ch1:" + id] = { done: true });
     const checkin = {}, studyLog = {};
@@ -131,7 +131,7 @@ function dstr(w, n) { return w.eval("addDaysStr(todayStr(), " + n + ")"); }
     const bars = chartBars(w);
     check("B8 biểu đồ 7 ngày: 7 cột đúng từng phút [35,10,60,0,20,30,45]", JSON.stringify(bars.map(b => b.value)) === JSON.stringify([35, 10, 60, 0, 20, 30, 45]), JSON.stringify(bars.map(b => b.value)));
     check("B9 biểu đồ có viewBox đọc được trên điện thoại", !!q(w, "#u12ChartWrap svg.u12-chart") && q(w, "#u12ChartWrap svg").getAttribute("viewBox") === "0 0 360 190", "");
-    check("B10 huy hiệu tốt nghiệp 100 từ ĐÃ đạt (120 thẻ)", badgeGot(w, "grad100") === "1", badgeGot(w, "grad100"));
+    check("B10 huy hiệu tốt nghiệp 100 từ ĐÃ đạt (120 thẻ); SUA 03/01 v351: fixture doi box 5 -> box 7 + done (P0-1)", badgeGot(w, "grad100") === "1", badgeGot(w, "grad100"));
     check("B11 huy hiệu chuỗi 7 ngày đã bỏ khỏi U12 (D-D05 — chuỗi xem ở dấu hiệu goalrun + Mốc thưởng theo chuỗi)", !q(w, '[data-u12-badge="streak7"]'), badgeGot(w, "streak7"));
     check("B12 huy hiệu đạt mục tiêu 5 ngày CHƯA đạt (chuỗi 2)", badgeGot(w, "goal5") === "0", badgeGot(w, "goal5"));
     check("B13 huy hiệu xong hết âm CHƯA đạt (10/43)", badgeGot(w, "sounds") === "0", badgeGot(w, "sounds"));

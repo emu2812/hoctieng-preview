@@ -194,8 +194,8 @@ async function main() {
       t.includes("curriculum") && t.includes("/kəˈɹɪkjələm/") && t.includes("chương trình giảng dạy") && t.includes("The school curriculum") && t.includes("Chương trình học nên bao gồm")); // SUA r2 v304: IPA /r/ tieng Anh la ɹ o moi cho (Linh chot 12/12, v299 chuan hoa 7.476 cho trong kho tu) — pin cu ghi 'r' thuong la loi thoi
     check("K2a EN buoc 1 (v118b): KHONG con dong nhan 'Kieu 1/5' / 'Buoc nay nho'",
       !(txt(w, "#app") || "").includes("Kiểu 1/5") && !(txt(w, "#app") || "").includes("Bước này nhớ:"));
-    check("K3a (v120) EN: khoi 'Them' DA BO (khong con nut che do hoc sau the) + KHONG con thanh 5 nac + KHONG con dem Vong/Nac nho (tien do chi o thanh tren .vk-progress; giai thich 'du 5 nac' van o Thuat ngu trong Huong dan)",
-      !methodsAfterCard(w) && !q(w, "#app .vocab-card .bar") && !t.includes("Vòng 1/4") && !t.includes("Nấc nhớ: 0/5") && !!q(w, ".vk-progress") && w.eval("RB_GLOSSARY.some(function(g){return g.t==='Nấc nhớ' && g.d.indexOf('đủ 5 nấc là thuộc hẳn')>=0;})"));
+    check("K3a (v120) EN: khoi 'Them' DA BO (khong con nut che do hoc sau the) + KHONG con thanh 7 nac + KHONG con dem Vong/Nac nho (tien do chi o thanh tren .vk-progress; giai thich 'du 7 nac' van o Thuat ngu trong Huong dan); SUA 03/01 v351: 5 nac -> 7 nac + on bao tri (P0-1/P0-2)",
+      !methodsAfterCard(w) && !q(w, "#app .vocab-card .bar") && !t.includes("Vòng 1/4") && !t.includes("Nấc nhớ: 0/7") && !!q(w, ".vk-progress") && w.eval("RB_GLOSSARY.some(function(g){return g.t==='Nấc nhớ' && g.d.indexOf('đủ 7 nấc')>=0;})"));
     click(w, "#vocabHeardNext");
     t = txt(w, "#app") || "";
     check("K1b EN buoc 2 (v118b): AN #vocabMeaning + cau vi du, tu thu nho 28px (step2word), KHONG dong hoi 20px",
