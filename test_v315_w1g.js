@@ -51,7 +51,7 @@ const oldBad = [];
     if (reIE.test(ipa) || reUE.test(ipa) || reEE.test(ipa)) oldCentr++;
   });
 });
-check("SUA 26/12 v320: 8.554->8.555 do +1 the minster (bo 360) trong 423 bo cu; SUA 25/12 v318 GA-fix: 8.553->8.554 do +1 the storey bo 130 (CEFR-J v1.6, nam trong 423 bo cu); SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; SUA 31/12 v332: the cu 8555->8561 do +6 the A12 trong 423 bo cu (like/class/storybooks/fungi/sweet/telegraph; puppet/vinyl nam ngoai 423 bo cu); W1G-A1 the cu = 8.561", oldTotal === 8561, "total=" + oldTotal);
+check("SUA 02/01 v350: oldTotal 8561->8564 do +3 the My bo Y te 3 (trong 423 bo cu); SUA 26/12 v320: 8.554->8.555 do +1 the minster (bo 360) trong 423 bo cu; SUA 25/12 v318 GA-fix: 8.553->8.554 do +1 the storey bo 130 (CEFR-J v1.6, nam trong 423 bo cu); SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; SUA 31/12 v332: the cu 8555->8561 do +6 the A12 trong 423 bo cu (like/class/storybooks/fungi/sweet/telegraph; puppet/vinyl nam ngoai 423 bo cu); W1G-A1 the cu = 8.561", oldTotal === 8564, "total=" + oldTotal);
 check("W1G-A2 the cu 0 dau Anh əʊ/ɒ", oldGb === 0, "gb=" + oldGb + " " + oldBad.slice(0, 3).join(" | "));
 check("W1G-A3 the cu 0 (ɹ)", oldParen === 0, "paren=" + oldParen);
 check("W1G-A4 the cu 0 /ɜ/", oldUmlaut === 0, "umlaut=" + oldUmlaut);
@@ -60,7 +60,7 @@ check("W1G-A6 the cu 0 diphthong tam that ɪə/ʊə/eə", oldCentr === 0, "centr
 
 let enTotal = 0;
 C.vocab.forEach(function (s) { enTotal += (s.cards || []).length; });
-check("SUA 01/01 v335: 574->575, 13806->13821 do +1 bo/+15 the moi Octanove; SUA 31/12 v332: 13798->13806 do +8 the moi A12 (EN); SUA 30/12 v330: 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-B1 EN 574 bo / 13.798 the", C.vocab.length === 575 && enTotal === 13821, "sets=" + C.vocab.length + " cards=" + enTotal);
+check("SUA 02/01 goi-6tu-en: 13821->13824 do +3 the My (gynecology, orthopedics, pediatrics) bo Y te 3; SUA 01/01 v335: 574->575, 13806->13821 do +1 bo/+15 the moi Octanove; SUA 31/12 v332: 13798->13806 do +8 the moi A12 (EN); SUA 30/12 v330: 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-B1 EN 574 bo / 13.798 the", C.vocab.length === 575 && enTotal === 13824, "sets=" + C.vocab.length + " cards=" + enTotal);
 
 function enCard(si, ci) { return ((C.vocab[si] || {}).cards || [])[ci]; }
 const SP = [

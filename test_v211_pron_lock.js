@@ -245,7 +245,7 @@ console.log("\n== D12: nguon + cache + khong chuoi cam + v210 nguyen ven ==");
   check("D12d het cau cu 'Bản đồ 44 âm mở hết'", idxSrc.indexOf("Bản đồ 44 âm mở hết") < 0);
   check("D12e het cau cu 'đều mở — bấm vào âm nào'", idxSrc.indexOf("đều mở — bấm vào âm nào") < 0);
   check("D12f khong chuoi cam trong index.html + content-new.js", idxSrc.indexOf("Wav2Vec2") < 0 && cnSrc.indexOf("Wav2Vec2") < 0);
-  check("D12g sw.js CACHE_VERSION = ielts-cache-v359; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v349 tu v335, khong phai do v336); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356; SUA 02/01 v346: cache v356->v357; SUA 02/01 v347: cache v357->v358; SUA 02/01 v349: cache v358->v359", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").indexOf('"ielts-cache-v359"') >= 0);
+  check("D12g sw.js CACHE_VERSION = ielts-cache-v360; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v349 tu v335, khong phai do v336); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356; SUA 02/01 v346: cache v356->v357; SUA 02/01 v347: cache v357->v358; SUA 02/01 v349: cache v358->v359; SUA 02/01 v350: cache v359->v360", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").indexOf('"ielts-cache-v360"') >= 0);
   check("SUA 30/12 v328: 2120->3076 (+956 so do net); SUA 26/12 v320: 2115->2120 do +5 muc net S2-1/S2-3; D12h v210 nguyen ven: TP_STROKES 65 + ZH_STROKES 2120 (SUA 17/11 v214 (c): TP 47 -> 65, +18 am tiet batchim; ZH 50 -> 368, +318 chu HSK1; SUA v215 (b): 368 -> 370, +2 chu 是/呢; SUA 18/11 v219: 370 -> 439, +69 chu HSK1; SUA 21/11 v229: 439 -> 2115, +1676 chu HSK2-6)", w.eval("TP_STROKES.length") === 65 && w.eval("ZH_STROKES.length") === 3076, "TP=" + w.eval("TP_STROKES.length") + " ZH=" + w.eval("ZH_STROKES.length"));
 /* SUA 28/11 v265: 8 cau TF trong content.js (nghe ngan) chuyen sang MC/COMP/SA — thay moi khoi cau chuyen doi bang 1 dong chuan de so sanh phan con lai theo dong. Backup nhan dien bang "type": "TF", nhap nhan dien bang "whyU7": true (chi 8 cau chuyen doi co whyU7 trong content.js). */
 function canonTfBlocks(s, marker) {
@@ -503,6 +503,29 @@ function canonTfBlocks(s, marker) {
           if (canonCard(rc53) !== canonCard(normL14Use(dc[5], rc53))) dedupBad.push("bo 53 the 5 recess lech");
           for (let i = 0; i < expect.length; i++) {
             const j = i < 5 ? i : i + 1;
+            const exp = Object.assign({}, expect[i], CARD_FIX_4B[s + ":" + i] || {}, W1G_ERR_FIX[s + ":" + i] || {});
+            if (canonCard(exp) !== canonCard(normL14Use(dc[j], exp)) && !onlyV301UseErrDiff(exp, dc[j], s, i)) { dedupBad.push("bo " + s + " the " + j + " lech"); }
+          }
+          (dropBySet[s] || []).forEach(p => { if (!bc[p.cardIdx] || bc[p.cardIdx].w !== p.word) dedupBad.push("bo " + s + " the don " + p.cardIdx + " khong dung tu " + p.word); });
+          continue;
+        }
+        /* SUA 02/01 v350: bo 85 co them 3 the My o [2] pediatrics, [19] orthopedics,
+           [22] gynecology (goi 6 tu EN Anh-My) — expect 20 vs dc 23; so sanh lech vi
+           tri tu cac diem chen tro di (expect[i] vs dc[j], j bo qua 2/19/22), giu nguyen
+           chi so CARD_FIX_4B/W1G_ERR_FIX (theo expect). 3 the moi kiem tuyet doi theo
+           gia tri goc. IPA 2 the co ɹ theo quy uoc IPA cua web. */
+        if (s === 85 && expect.length === 20 && dc.length === 23 && dc[2] && dc[2].w === "pediatrics" && dc[19] && dc[19].w === "orthopedics" && dc[22] && dc[22].w === "gynecology") {
+          const EXTRA_350 = {
+            "85:2": { w: "pediatrics", ipa: "/ˌpiːdiˈætɹɪks/", vi: "khoa nhi", col: "a pediatrics ward", ex: "Children are treated in pediatrics.", exv: "Trẻ em được điều trị ở khoa nhi.", use: "Danh từ chỉ khoa nhi; hay đi với a pediatrics ward. Dùng khi nói về bệnh viện.", err: "Cách viết Anh-Anh là paediatrics (có ae), Anh-Mỹ là pediatrics — đừng lẫn hai cách viết trong một bài. Nói a pediatrics ward, không nói a ward pediatrics — thứ tự danh từ ghép không đảo được." },
+            "85:19": { w: "orthopedics", ipa: "/ˌɔɹθəˈpiːdɪks/", vi: "khoa chấn thương chỉnh hình", col: "an orthopedics doctor", ex: "An orthopedics doctor treats broken bones.", exv: "Bác sĩ chấn thương chỉnh hình điều trị gãy xương.", use: "Danh từ chỉ khoa chấn thương chỉnh hình; hay đi với an orthopedics doctor. Dùng khi nói về bệnh viện.", err: "Cách viết Anh-Anh là orthopaedics (có ae), Anh-Mỹ là orthopedics — đừng lẫn hai cách viết trong một bài. Nói an orthopedics doctor, không nói a orthopedics doctor — orthopedics bắt đầu bằng nguyên âm o nên dùng an." },
+            "85:22": { w: "gynecology", ipa: "/ˌɡaɪnəˈkɑlədʒi/", vi: "khoa phụ sản", col: "a gynecology clinic", ex: "A gynecology clinic cares for women's health.", exv: "Phòng khám phụ sản chăm sóc sức khỏe phụ nữ.", use: "Danh từ chỉ khoa phụ sản; hay đi với a gynecology clinic. Dùng khi nói về bệnh viện.", err: "Cách viết Anh-Anh là gynaecology (có ae), Anh-Mỹ là gynecology — đừng lẫn hai cách viết trong một bài. Nói a gynecology clinic, không nói a clinic gynecology — thứ tự danh từ ghép không đảo được." }
+          };
+          for (const k of ["85:2", "85:19", "85:22"]) {
+            const idx = +k.split(":")[1];
+            if (canonCard(EXTRA_350[k]) !== canonCard(normL14Use(dc[idx], EXTRA_350[k]))) dedupBad.push("bo 85 the " + idx + " " + EXTRA_350[k].w + " lech");
+          }
+          for (let i = 0; i < expect.length; i++) {
+            const j = i + (i >= 2 ? 1 : 0) + (i >= 18 ? 1 : 0);
             const exp = Object.assign({}, expect[i], CARD_FIX_4B[s + ":" + i] || {}, W1G_ERR_FIX[s + ":" + i] || {});
             if (canonCard(exp) !== canonCard(normL14Use(dc[j], exp)) && !onlyV301UseErrDiff(exp, dc[j], s, i)) { dedupBad.push("bo " + s + " the " + j + " lech"); }
           }

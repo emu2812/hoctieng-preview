@@ -122,7 +122,7 @@ check("A06 2 bo diagram moi (D1 7.5+ va D2 6.0)", newDiag.length === 2 &&
 const vocab = C.vocab;
 check("SUA 01/01 v335: 574->575 do +1 bo moi Octanove; A07 vocab 574 bo (SUA 19/12 v308: 423->574 do Đợt A +151 bộ từ lõi EN)", vocab.length === 575);
 const totalCards = vocab.reduce((a, s) => a + (s.cards || []).length, 0);
-check("SUA 01/01 v335: 13806->13821 do +15 the moi Octanove; SUA 31/12 v332: 13798->13806 do +8 the moi A12 (EN); SUA 30/12 v330: 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; A08 tong the 13798 (SUA 19/12 v308: 8552->13783 do Đợt A +5.231 thẻ từ lõi EN; SUA 06/12 v285: EN +2 the billion/one million bo 421; SUA 07/12 v286: 8592->8532 theo runtime nhap; SUA 23/12 v315 F5a: 13783->13785 do +2 the recess (bo 53, idx 5, content.js) + speciality (bo 563, idx 7)", totalCards === 13821, totalCards);
+check("SUA 02/01 goi-6tu-en: 13821->13824 do +3 the My (gynecology, orthopedics, pediatrics) bo Y te 3; SUA 01/01 v335: 13806->13821 do +15 the moi Octanove; SUA 31/12 v332: 13798->13806 do +8 the moi A12 (EN); SUA 30/12 v330: 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; A08 tong the 13798 (SUA 19/12 v308: 8552->13783 do Đợt A +5.231 thẻ từ lõi EN; SUA 06/12 v285: EN +2 the billion/one million bo 421; SUA 07/12 v286: 8592->8532 theo runtime nhap; SUA 23/12 v315 F5a: 13783->13785 do +2 the recess (bo 53, idx 5, content.js) + speciality (bo 563, idx 7)", totalCards === 13824, totalCards);
 check("A09 bo 421 co 32 the; SUA 06/12 v285: bo 421 +2 the billion/one million", (vocab[421].cards || []).length === 32);
 const wantWords = ["million", "twenty-first", "twenty-second", "twenty-third", "twenty-fourth", "twenty-fifth", "twenty-sixth", "twenty-seventh", "twenty-eighth", "twenty-ninth"];
 const have421 = new Set((vocab[421].cards || []).map(c => String(c.w).toLowerCase()));
@@ -257,7 +257,7 @@ check("A42 game EN: 3000 vong, 0 lua chon mo ho, 0 trung nghia", gameOk, gameDet
 // N4 observation (v284-06: chi quan sat)
 const band70cards = vocab.filter(s => s.band === "Band 7,0").reduce((a, s) => a + (s.cards || []).length, 0);
 check("A43 [quan sat N4] SUA 31/12 v332: Band 7,0 2894->2895 do +1 the fungi A12 (bo 174); the Band 7,0 van 2895 (SUA 07/12 v286: 2918->2894 theo runtime nhap)", band70cards === 2895, band70cards);
-check("A44 [quan sat N4] ti le Band 7,0 = 20,9% (2895/13821) (SUA 01/01 v335: 21,0%->20,9% do mau so 13806->13821, tu so 2895 khong doi; SUA 19/12 v308: 33,8%->21,0% do mau so 8552->13783, tu so 2894 khong doi; SUA 07/12 v286: 34,0%->33,9% theo runtime nhap)",
+check("SUA 02/01 goi-6tu-en: 13821->13824 do +3 the My (gynecology, orthopedics, pediatrics) bo Y te 3; A44 [quan sat N4] ti le Band 7,0 = 20,9% (2895/13824) (SUA 01/01 v335: 21,0%->20,9% do mau so 13806->13821, tu so 2895 khong doi; SUA 19/12 v308: 33,8%->21,0% do mau so 8552->13783, tu so 2894 khong doi; SUA 07/12 v286: 34,0%->33,9% theo runtime nhap)",
   Math.round(band70cards / totalCards * 1000) / 10 === 20.9, (band70cards / totalCards * 100).toFixed(2) + "%");
 
 // ---------- B. Pin noi dung: 70 cau moi ----------

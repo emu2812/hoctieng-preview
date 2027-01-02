@@ -80,7 +80,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
 
 (async () => {
   console.log("\n== A: cache + content.js không đổi + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356; SUA 02/01 v346: cache v356->v357; SUA 02/01 v347: cache v357->v358; SUA 02/01 v349: cache v358->v359", swSrc.indexOf('"ielts-cache-v359"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356; SUA 02/01 v346: cache v356->v357; SUA 02/01 v347: cache v357->v358; SUA 02/01 v349: cache v358->v359; SUA 02/01 v350: cache v359->v360", swSrc.indexOf('"ielts-cache-v360"') >= 0);
   check("A2 không còn ielts-cache-v192 trong sw.js", swSrc.indexOf("ielts-cache-v192") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 4 file", noW2v);
@@ -204,11 +204,27 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
      form tutor giu nguyen chi so). Do that: nhap bo 53 = 20 the, main v314 = 19 the (khong
      recess); F5A_REPORT ghi "+1 recess bo 53", EN 13.784->13.785. */
   const EXTRA_CARDS_315 = { "53:5": { w: "recess", ipa: "/ɹɪˈsɛs/", vi: "giờ ra chơi (ở trường, Mỹ)", col: "at recess", ex: "The children play outside at recess.", exv: "Trẻ em chơi ngoài sân vào giờ ra chơi.", use: "Danh từ (Mỹ): giờ ra chơi giữa các tiết học ở trường; ở Anh người ta nói break.", err: "\"Recess\" là giờ ra chơi ở trường (Mỹ); đừng nhầm với \"recession\" (suy thoái kinh tế)." } };
+  /* SUA 02/01 v350: bo 85 chen them 3 the My o [85:2] pediatrics, [85:19] orthopedics,
+     [85:22] gynecology (goi 6 tu EN Anh-My) — cac the nay nam ngoai expect
+     (backup-v274-pre tru drop) nen loai ra khoi phep so sau khi kiem tra khop y nguyen
+     ban ghi; cac the con lai van so theo chi so cu. IPA 2 the co ɹ (pediatrics
+     /ˌpiːdiˈætɹɪks/, orthopedics /ˌɔɹθəˈpiːdɪks/) theo quy uoc IPA cua web. */
+  const EXTRA_CARDS_350 = {
+    "85:2": { w: "pediatrics", ipa: "/ˌpiːdiˈætɹɪks/", vi: "khoa nhi", col: "a pediatrics ward", ex: "Children are treated in pediatrics.", exv: "Trẻ em được điều trị ở khoa nhi.", use: "Danh từ chỉ khoa nhi; hay đi với a pediatrics ward. Dùng khi nói về bệnh viện.", err: "Cách viết Anh-Anh là paediatrics (có ae), Anh-Mỹ là pediatrics — đừng lẫn hai cách viết trong một bài. Nói a pediatrics ward, không nói a ward pediatrics — thứ tự danh từ ghép không đảo được." },
+    "85:19": { w: "orthopedics", ipa: "/ˌɔɹθəˈpiːdɪks/", vi: "khoa chấn thương chỉnh hình", col: "an orthopedics doctor", ex: "An orthopedics doctor treats broken bones.", exv: "Bác sĩ chấn thương chỉnh hình điều trị gãy xương.", use: "Danh từ chỉ khoa chấn thương chỉnh hình; hay đi với an orthopedics doctor. Dùng khi nói về bệnh viện.", err: "Cách viết Anh-Anh là orthopaedics (có ae), Anh-Mỹ là orthopedics — đừng lẫn hai cách viết trong một bài. Nói an orthopedics doctor, không nói a orthopedics doctor — orthopedics bắt đầu bằng nguyên âm o nên dùng an." },
+    "85:22": { w: "gynecology", ipa: "/ˌɡaɪnəˈkɑlədʒi/", vi: "khoa phụ sản", col: "a gynecology clinic", ex: "A gynecology clinic cares for women's health.", exv: "Phòng khám phụ sản chăm sóc sức khỏe phụ nữ.", use: "Danh từ chỉ khoa phụ sản; hay đi với a gynecology clinic. Dùng khi nói về bệnh viện.", err: "Cách viết Anh-Anh là gynaecology (có ae), Anh-Mỹ là gynecology — đừng lẫn hai cách viết trong một bài. Nói a gynecology clinic, không nói a clinic gynecology — thứ tự danh từ ghép không đảo được." }
+  };
   for (let s = 0; s < 89; s++) {
     const bc = bak274C.vocab[s].cards; let dc = draftC.vocab[s].cards;
     if (s === 53) {
       if (JSON.stringify(dc[5]) !== JSON.stringify(EXTRA_CARDS_315["53:5"])) dedupBad.push("bo 53 the chen recess [53:5] khong dung ban ghi da duyet");
       dc = dc.filter((c, i) => i !== 5);
+    }
+    if (s === 85) {
+      if (JSON.stringify(dc[2]) !== JSON.stringify(EXTRA_CARDS_350["85:2"])) dedupBad.push("bo 85 the chen pediatrics [85:2] khong dung ban ghi da duyet");
+      if (JSON.stringify(dc[19]) !== JSON.stringify(EXTRA_CARDS_350["85:19"])) dedupBad.push("bo 85 the chen orthopedics [85:19] khong dung ban ghi da duyet");
+      if (JSON.stringify(dc[22]) !== JSON.stringify(EXTRA_CARDS_350["85:22"])) dedupBad.push("bo 85 the chen gynecology [85:22] khong dung ban ghi da duyet");
+      dc = dc.filter((c, i) => i !== 2 && i !== 19 && i !== 22);
     }
     const dropIdx = new Set((dropBySet[s] || []).map(p => p.cardIdx));
     const expect = bc.filter((c, i) => !dropIdx.has(i)).map(c => (V284_L14_VI[c.w] ? Object.assign({}, c, { vi: V284_L14_VI[c.w] }) : c)).filter(c => (EXTRA_DROPS_4B[s] || []).indexOf(c.w) < 0);

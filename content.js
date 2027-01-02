@@ -19670,7 +19670,7 @@ const CONTENT = {
     },
     {
      "w": "pediatrics",
-     "ipa": "/ˌpiːdiˈætrɪks/",
+     "ipa": "/ˌpiːdiˈætɹɪks/",
      "vi": "khoa nhi",
      "col": "a pediatrics ward",
      "ex": "Children are treated in pediatrics.",
@@ -19840,7 +19840,7 @@ const CONTENT = {
     },
     {
      "w": "orthopedics",
-     "ipa": "/ˌɔrθəˈpiːdɪks/",
+     "ipa": "/ˌɔɹθəˈpiːdɪks/",
      "vi": "khoa chấn thương chỉnh hình",
      "col": "an orthopedics doctor",
      "ex": "An orthopedics doctor treats broken bones.",
