@@ -114,10 +114,10 @@ async function clickRec(sel) {
   })()`);
   check("SUA 31/12 v332: +5 target storybooks/fungi/telegraph/puppet/vinyl vao pronunciada-vocab-en.js (theo mau minster v320); SUA 26/12 v320: +target 'minster' vao pronunciada-vocab-en.js (phones_for+slim_exact, nhu make_vocab_targets.py); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; A1 EN phu 13.801/13.801 the (SUA 23/12 v315 F5a: recess bo 53 da sinh target, phu du; hit " + cov.en.hit + "/" + cov.en.cards + ", " + cov.nEn + " target; SUA 20/12 v308 Dot C (C0): khoi phuc dieu kien goc (nEn >= cards) sau khi sinh du 5196 target EN (hit 8587 -> 13783, target 8589 -> 13785); G3a viet lai thanh kiem 8 tu + pin 8587/13783/8589 da bo)", cov.en.hit === cov.en.cards && cov.nEn >= cov.en.cards, JSON.stringify(cov.en)); /* SUA 23/12 v315 F5a: phu du */
   check("SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; SUA 23/12 v315 W3-E: tach 3 the gop eat/have thanh 6 the rieng (T5 177->180, s11 20->23); A2 T5 phu 210/211 the qua file en (" + cov.t5.hit + "/" + cov.t5.cards + ") — SUA 17/12 v305 W-F: thieu dung 3 the 'eat / have breakfast|lunch|dinner' (target 3 tu sai ngu phap nen bo, can ho tro bien the o tang cham tung am; SR fallback da hieu bien the sau fix pronTier1Score); SUA 23/12 v315 F5a: da them 7 the s12 (collect things, learn languages, play sports, try new food, hang out with friends, spend time outdoors, play board games) — tong thieu 1/211 (SUA 02/01 v342 W2-L7/L8: +16 the s17 Bai 8, 16/16 co target; SUA 25/12 v317 W2-L5: +15 the s14 Lesson 5, 14/15 co target, thieu dung 1 cum 'full of energy' (cum tu, khong co target phat am; SR fallback hieu cum tu); SUA 23/12 v315 W3-E: 6/6 the moi deu co target; 'eat/have breakfast' da co san, sinh moi 4 key lunch/dinner)", cov.t5.hit === 210 && cov.t5.cards === 211, JSON.stringify(cov.t5));
-  check("SUA 31/12 v332: cards 14375->14420, thieu 4705->4750 do +45 the A12 chua co target; SUA 31/12 v331: 14371->14375 (+4 the moi chua co target), thieu 4701->4705; SUA 29/12 v327: ZH 9670->14366 the; 4.696 the HSK7 moi chua co target phat am — sinh target sau, pin hit=9670, thieu dung 4696 (tien le TP A5 v324); SUA 30/12 v328: 14366->14371 the (+5 the moi v328 chua co target), thieu 4696->4701, hit giu 9670; A3 ZH phu the gom starter (" + cov.zh.hit + "/" + cov.zh.cards + ", " + cov.nZh + " target)", cov.zh.hit === 9670 && cov.zh.cards === 14420 && (cov.zh.cards - cov.zh.hit) === 4750, JSON.stringify(cov.zh));
+  check("SUA 02/01 v349: +54 target ZH lo 0 + 4.679 target HSK 7-9 + 7 han da am x2 bien the vao pronunciada-vocab-zh.js, hit 9670->14420, thieu 4750->0 (ZH phu 100%, 14.400/14.400 the); SUA 31/12 v332: cards 14375->14420, thieu 4705->4750 do +45 the A12 chua co target; SUA 31/12 v331: 14371->14375 (+4 the moi chua co target), thieu 4701->4705; SUA 29/12 v327: ZH 9670->14366 the; 4.696 the HSK7 moi chua co target phat am — sinh target sau, pin hit=9670, thieu dung 4696 (tien le TP A5 v324); SUA 30/12 v328: 14366->14371 the (+5 the moi v328 chua co target), thieu 4696->4701, hit giu 9670; A3 ZH phu the gom starter (" + cov.zh.hit + "/" + cov.zh.cards + ", " + cov.nZh + " target)", cov.zh.hit === 14420 && cov.zh.cards === 14420 && (cov.zh.cards - cov.zh.hit) === 0, JSON.stringify(cov.zh));
   check("SUA 26/12 v320: +target 'tour' vao pronunciada-vocab-tc.js (phones_for+slim_exact); A4 TC phu 100% the (" + cov.tc.hit + "/" + cov.tc.cards + ", " + cov.nTc + " target)", cov.tc.hit === cov.tc.cards, JSON.stringify(cov.tc));
-  check("SUA 01/01 v337: 3.890 the da co target + 2 the 고/로맨틱하다 da co target; thieu con 4 (the A12 v332 chua co target); hit 10374->14266, thieu 3894->4; SUA 29/12 v324: TP 10373->14263 the; 3.890 the moi (bo 460-538) chua co target phat am — sinh target sau, pin hit=10373, thieu dung 3890; SUA 25/12 v317 doi chieu: OST da co target (text OST, ㅡ=/ɯ/ theo the oseuti); SUA 31/12 v332: hit 10373->10374 (chi 기르다 co target san), thieu 3890->3894; A5 TP phu " + cov.tp.hit + "/" + cov.tp.cards + " the (10373 cu du, 3890 moi chua target)",
-    cov.tp.hit === 14266 && cov.tp.cards === 14270 && (cov.tp.cards - cov.tp.hit) === 4 /* SUA 31/12 v332: sua Wave 1 doi nham 10373->10378 (rule use+err/col); dung la 10374 do chi 기르다 co target san, thieu 3894 */ && ev("!!window.PRON_VOCAB_TARGETS_TP['ost']") === true, JSON.stringify(cov.tp));
+  check("SUA 02/01 v349: +4 target TP lo 0 (액션/동참하다/스마트/재활용률) vao pronunciada-vocab-tp.js, hit 14266->14270, thieu 4->0 (TP phu 100%); SUA 01/01 v337: 3.890 the da co target + 2 the 고/로맨틱하다 da co target; thieu con 4 (the A12 v332 chua co target); hit 10374->14266, thieu 3894->4; SUA 29/12 v324: TP 10373->14263 the; 3.890 the moi (bo 460-538) chua co target phat am — sinh target sau, pin hit=10373, thieu dung 3890; SUA 25/12 v317 doi chieu: OST da co target (text OST, ㅡ=/ɯ/ theo the oseuti); SUA 31/12 v332: hit 10373->10374 (chi 기르다 co target san), thieu 3890->3894; A5 TP phu " + cov.tp.hit + "/" + cov.tp.cards + " the (10373 cu du, 3890 moi chua target)",
+    cov.tp.hit === 14270 && cov.tp.cards === 14270 && (cov.tp.cards - cov.tp.hit) === 0 /* SUA 31/12 v332: sua Wave 1 doi nham 10373->10378 (rule use+err/col); dung la 10374 do chi 기르다 co target san, thieu 3894 */ && ev("!!window.PRON_VOCAB_TARGETS_TP['ost']") === true, JSON.stringify(cov.tp));
   check("A6 EN giu /ɹ/ onset (Anh-Anh, SUA 12/12 v296: khoi phuc 5628 ɹ bi strip-all xoa), TC giu /ɹ/ (Anh-My)",
     ev(`(function(){function hasR(m){return Object.keys(m).some(function(k){return m[k].words.some(function(wd){return wd.syllables.some(function(s){return s.phones.some(function(p){return p.ipa==="ɹ";});});});});}
       return hasR(window.PRON_VOCAB_TARGETS_EN) && hasR(window.PRON_VOCAB_TARGETS_TC);})()`) === true);
@@ -133,6 +133,26 @@ async function clickRec(sel) {
   check("A9 alt meta khop text the: light -> right (uu tien sym l)",
     ev(`(function(){var a=pronVocabAltFor("en","light","l");return a && a.meta.altText;})()`) === "right",
     ev(`JSON.stringify(pronVocabAltFor("en","light","l") && pronVocabAltFor("en","light","l").meta)`));
+  var a10 = ev(`(function(){
+    var hans = ["大意","担","缝","晃","闷","拧","呛"];
+    var cards7 = [];
+    window.__C.CONTENT.zhVocab.forEach(function(s){ (s.cards||[]).forEach(function(c){ if (hans.indexOf(c.han) >= 0) cards7.push(c); }); });
+    if (cards7.length !== 14) return "cards7=" + cards7.length;
+    for (var i = 0; i < cards7.length; i++) {
+      var c = cards7[i];
+      var entry = window.PRON_VOCAB_TARGETS_ZH[pronVocabNorm(c.han)];
+      if (!Array.isArray(entry) || entry.length !== 2) return "khong phai mang 2: " + c.han;
+      var picked = pronVocabPickVariant(entry, c.pinyin);
+      var tones = picked.words.reduce(function(a,w){ return a.concat(w.syllables.map(function(s){ return s.tone; })); }, []);
+      var want = pronVocabPinyinTones(c.pinyin);
+      if (tones.length !== want.length || tones.some(function(t,j){ return t !== want[j]; })) return "chon sai bien the: " + c.han + " " + c.pinyin + " -> " + tones.join(",") + " (muon " + want.join(",") + ")";
+    }
+    var e0 = window.PRON_VOCAB_TARGETS_ZH["大意"];
+    if (pronVocabPickVariant(e0, "") !== e0[0]) return "fallback khong pinyin sai";
+    if (pronVocabPickVariant(e0, "dàyi") === pronVocabPickVariant(e0, "dàyì")) return "2 pinyin chon trung 1 bien the";
+    return true;
+  })()`);
+  check("SUA 02/01 v349 [QĐ-0102-01]: 7 han da am co 2 bien the, chon dung theo pinyin the (14 the); khong co pinyin thi lay bien the dau", a10 === true, a10);
 
   /* ============ B. Buoc 4 tung track: PronScore, XP khong doi ============ */
   async function step4(name, openJs, recSel, expectText, wordPronKey) {
