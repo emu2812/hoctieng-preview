@@ -81,9 +81,10 @@ check("N1d Viet: de + bai mau 30-50 tu + 4 tieu chi x 3 muc", (() => {
   return Array.isArray(E4W.criteria) && E4W.criteria.length === 4 && E4W.criteria.every(c => c.name && c.lv && c.lv[5] && c.lv[6] && c.lv[7]);
 })(), "model words=" + wNew.eval("e4WordCount(ENTRY4_WRITE.model)"));
 
-/* N2: bang thang ti le -> band. */
-check("N2 ti le Nghe/Doc -> band (0->0; 1/6->2,0; 2/6->2,5; 3/6->4,0; 4/6->5,0; 5/6->5,5; 6/6->6,0)", (() => {
-  const f = (r) => wNew.eval("entryFourRatioBand(" + r + ")");
+/* N2: bang thang ti le -> muc xep lop noi bo (P0-5: doi ten tu entryFourRatioBand;
+   chuoi "Band X,Y" chi de noi bo chon chuong, khong hien cho nguoi hoc). */
+check("N2 ti le Nghe/Doc -> muc xep lop (0->0; 1/6->2,0; 2/6->2,5; 3/6->4,0; 4/6->5,0; 5/6->5,5; 6/6->6,0)", (() => {
+  const f = (r) => wNew.eval("entryFourRatioLevel(" + r + ")");
   return f(0) === "Band 0" && f(1 / 6) === "Band 2,0" && f(2 / 6) === "Band 2,5" && f(3 / 6) === "Band 4,0" &&
     f(4 / 6) === "Band 5,0" && f(5 / 6) === "Band 5,5" && f(1) === "Band 6,0" && f(3 / 5) === "Band 5,0" && f(5 / 5) === "Band 6,0";
 })());
@@ -145,7 +146,7 @@ check("N9a intro 4 ky nang render duoc (nut Bat dau kiem tra)", (() => {
     return h.includes("Bắt đầu kiểm tra") && h.includes("Nghe") && h.includes("Viết");
   } catch (e) { return false; }
 })());
-check("N9b ket qua: Nghe 5/6 + Doc 4/5 + Noi ~84% + Viet 6,0 -> Band 5,5; ghi dung entryPlaced part four + entryFour", (() => {
+check("N9b ket qua: Nghe 5/6 + Doc 4/5 + Noi ~84% + Viet 6,0 -> muc noi bo Band 5,5; hien % + CEFR/can-do, KHONG hien Band; ghi dung entryPlaced part four + entryFour", (() => {
   try {
     wNew.eval(`(function(){ var l={type:'entryFour', title:'Kiểm tra đầu vào 4 kỹ năng', e4:{phase:5, li:2, quiz:false, listened:{0:true,1:true}, listen:{c:5,n:6}, readQuiz:true, read:{c:4,n:5}, speak:{res:[{transcript:'Hello, my name is Lan. I am a student.', hit:9, total:9, ratio:1},{transcript:'I live in Hanoi with my family.', hit:6, total:8, ratio:0.75},{transcript:'I usually ride my bike to school.', hit:7, total:9, ratio:0.78}], skipped:false}, write:{draft:'Hello, my name is Lan. I am 16 years old and I live in Hanoi with my family. Every morning, I get up at 6 oclock.', saved:true, self:{task:6,coh:6,lex:6,gram:6}, band:'Band 6,0'}, saved:false, result:null}}; curLesson=l; renderEntryFour(document.getElementById('app'), l); window.__e4l=l; })()`);
     const ep = wNew.eval("state.entryPlaced"), ef = wNew.eval("state.entryFour");
@@ -153,7 +154,7 @@ check("N9b ket qua: Nghe 5/6 + Doc 4/5 + Noi ~84% + Viet 6,0 -> Band 5,5; ghi du
     return ep && ep.band === "Band 5,5" && ep.part === "four" && ep.score === 9 && ep.total === 11 &&
       ef && ef.band === "Band 5,5" && ef.listen.band === "Band 5,5" && ef.read.band === "Band 5,5" &&
       ef.speak && ef.speak.band === "Band 5,5" && ef.write && ef.write.band === "Band 6,0" &&
-      h.includes("Kết quả") && h.includes("Band 5,5") && !!wNew.eval("window.__e4l.placedTarget");
+      h.includes("Kết quả") && !h.includes("Band 5,5") && h.includes("CEFR (tham khảo)") && h.includes("Trình độ bắt đầu: Chương") && !!wNew.eval("window.__e4l.placedTarget");
   } catch (e) { return false; }
 })(), "entryPlaced=" + JSON.stringify(wNew.eval("state.entryPlaced")));
 

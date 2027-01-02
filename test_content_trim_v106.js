@@ -106,7 +106,7 @@ async function main() {
 
   console.log("\n== 4: Batch 1 — 4 hang rut gon ==");
   check("RB_BAND_NOTE (SUA v310 BAND-1: IDP Reading Ai Cap co cong bo duoi 4,0; SUA v306 (c) cu: them chu thich 40 cau + ngoai suy + 0 cau)", contentNewSrc.includes('var RB_BAND_NOTE = "Band ước lượng, chỉ để tham khảo. Bảng đúng cho bài đủ 40 câu (bài ngắn được quy về 40 câu). Dưới Band 4,0: Đọc Học thuật khớp bảng IDP tới Band 2,5 và Đọc Tổng quát (GT) tới Band 3,0; Nghe dưới Band 4,0 cùng các hàng thấp hơn mốc IDP đã công bố là web ngoại suy. 0 câu đúng tính Band 1,0 vì Band 0 nghĩa là không làm bài.";'));
-  check("RB_SCHEDULE_TEXT (SUA v306 (b): them '(lịch riêng của web)')", contentNewSrc.includes('var RB_SCHEDULE_TEXT = "1-3-7-14-30 ngày (lịch riêng của web)";'));
+  check("RB_SCHEDULE_TEXT (SUA v306 (b): them '(lịch riêng của web)'; P0-2: mo rong 1-3-7-14-30-60-120)", contentNewSrc.includes('var RB_SCHEDULE_TEXT = "1-3-7-14-30-60-120 ngày (lịch riêng của web)";'));
   check("RB_WRITE_CRITERIA_TXT khong con 'Task 2 nang gap doi'", !contentNewSrc.includes("Task 2 nặng gấp đôi Task 1"));
   check("ghi chu On gian cach khong con '(chuan noi bo cua web)'", !contentNewSrc.includes("1-3-7-14-30 ngày (chuẩn nội bộ của web)"));
 

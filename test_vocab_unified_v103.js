@@ -117,22 +117,22 @@ function goReview(w, tr) { w.eval("state.track='" + tr + "'; state.trackChosen=t
     w.eval("tcNorm();");
     check("B1 migration: tcCardBox box2 -> state.cards['tc:" + tcV + ":0'].box = 2", w.eval("state.cards['tc:" + tcV + ":0'] && state.cards['tc:" + tcV + ":0'].box") === 2);
     check("B1b migration: xoa han truong cu tcCardBox/tcCardDue", w.eval("typeof state.tcCardBox === 'undefined' && typeof state.tcCardDue === 'undefined'"));
-    // B2: "The da thuoc" = tot nghiep ca 4 track (box 5 / streak 2)
-    w.eval("state.cards = {'s0:0': {box:5, due:'" + today + "'}, 's0:1': {box:4, due:'" + today + "'}, 'tc:" + tcV + ":0': {box:5, due:'" + today + "'}, 'tp:" + tpV + ":0': {box:5, due:'" + today + "'}, 'tc:" + tcV + ":1': {box:2, due:'" + today + "'}};");
+    // B2: "The da thuoc" = tot nghiep ca 4 track (done o nac 7 / streak 2) — P0-1/P0-2 (02/01/2027): dinh nghia cu "nac >= 5" dem ca the dang on bao tri thanh da thuoc — sai; chi the done moi la da thuoc.
+    w.eval("state.cards = {'s0:0': {box:7, done:true, due:''}, 's0:1': {box:4, due:'" + today + "'}, 's0:2': {box:5, due:'" + today + "'}, 'tc:" + tcV + ":0': {box:7, done:true, due:''}, 'tp:" + tpV + ":0': {box:7, done:true, due:''}, 'tc:" + tcV + ":1': {box:2, due:'" + today + "'}, 'tc:" + tcV + ":2': {box:6, due:'" + today + "'}};");
     w.eval("state.zhHard = {'card:starter:0': {kind:'card', han:'你', pinyin:'nǐ', vi:'bạn', setKey:'starter', idx:0, done:true, fails:0, streak:2, level:0, due:'" + today + "'}, 'card:starter:1': {kind:'card', han:'好', pinyin:'hǎo', vi:'tốt', setKey:'starter', idx:1, done:false, fails:0, streak:1, level:0, due:'" + today + "'}};");
     w.eval("state.track='en';");
-    check("B2a EN 'The da thuoc' = 1 (chi box5, khong tinh box4)", w.eval("trackKnownCards89()") === 1, "got " + w.eval("trackKnownCards89()"));
+    check("B2a EN 'The da thuoc' = 1 (chi the done, khong tinh nac 4 hay nac 5 dang bao tri)", w.eval("trackKnownCards89()") === 1, "got " + w.eval("trackKnownCards89()"));
     w.eval("state.track='tc';");
-    check("B2b TC 'The da thuoc' = 1 (chi box5)", w.eval("trackKnownCards89()") === 1, "got " + w.eval("trackKnownCards89()"));
+    check("B2b TC 'The da thuoc' = 1 (chi the done, khong tinh nac 6 dang bao tri)", w.eval("trackKnownCards89()") === 1, "got " + w.eval("trackKnownCards89()"));
     w.eval("state.track='tp';");
-    check("B2c TP 'The da thuoc' = 1 (chi box5)", w.eval("trackKnownCards89()") === 1, "got " + w.eval("trackKnownCards89()"));
+    check("B2c TP 'The da thuoc' = 1 (chi the done)", w.eval("trackKnownCards89()") === 1, "got " + w.eval("trackKnownCards89()"));
     w.eval("state.track='zh';");
     check("B2d ZH 'The da thuoc' = 1 (chi the done, khong tinh the dang on)", w.eval("trackKnownCards89()") === 1, "got " + w.eval("trackKnownCards89()"));
-    // B3: tcTpDueCards90 doc kho chung — box 0 CUNG den han (v103 P2.8, nhu EN)
+    // B3: tcTpDueCards90 doc kho chung — box 0 CUNG den han (v103 P2.8, nhu EN); P0-1 (02/01/2027): the nac 5-7 (on bao tri) VAN den han, chi tru the done — box 5 khong con la "da thuoc" nen phai co trong danh sach den han.
     w.eval("state.track='tc'; state.cards = {'tc:" + tcV + ":0': {box:2, due:'" + today + "'}, 'tc:" + tcV + ":1': {box:0, due:'" + today + "'}, 'tc:" + tcV + ":2': {box:5, due:'" + today + "'}, 's0:0': {box:2, due:'" + today + "'}};");
     var due = w.eval("tcTpDueCards90(true)");
     var dueKeys = due ? due.map(function (d) { return d.key; }).sort().join(",") : "";
-    check("B3 tcTpDueCards90 tra the box0-4 den han (ca box 0), khong tinh box5, khong lan EN", due && due.length === 2 && dueKeys === "tc:" + tcV + ":0,tc:" + tcV + ":1", dueKeys);
+    check("B3 tcTpDueCards90 tra the box0-7 den han (ca box 0 + box 5 bao tri), khong lan EN", due && due.length === 3 && dueKeys === "tc:" + tcV + ":0,tc:" + tcV + ":1,tc:" + tcV + ":2", dueKeys);
   })();
 
   // ================= C. P0.1 + P1.6 On tap TC/TP =================
@@ -245,7 +245,7 @@ function goReview(w, tr) { w.eval("state.track='" + tr + "'; state.trackChosen=t
     clickEl(w, q(w, "#flFlip"));
     check("E2 TC flashcard: lat xong co 4 nut tu danh gia", qa(w, "[data-flgrade]").length === 4, "n=" + qa(w, "[data-flgrade]").length);
     clickEl(w, q(w, '[data-flgrade="2"]'));
-    check("SUA 31/12 v332 B4: tu danh gia sau khi lat the KHONG con tang nac SRS (g=2 ha ve 1) — can Linh chot truoc khi gop; E3 TC flashcard: danh gia 'nho tot' -> the GIU nac 0", w.eval("state.cards['tc:" + tcV + ":0'] && state.cards['tc:" + tcV + ":0'].box") === 0);
+    check("E3 TC flashcard: danh gia 'nho tot' (B4 v332) KHONG tang nac — giu nac 0, hen mai", w.eval("state.cards['tc:" + tcV + ":0'] && state.cards['tc:" + tcV + ":0'].box") === 0 && w.eval("state.cards['tc:" + tcV + ":0'] && state.cards['tc:" + tcV + ":0'].due") === w.eval("addDaysStr(todayStr(), 1)"));
     // E4: kiem tra nhanh TP
     w.eval("state.track='tp'; openLesson({type:'vocabQuick', bank:'tp', stepId:'" + tpV + "'});");
     check("E4 TP kiem tra nhanh: mo duoc, co nut dap an", qa(w, "[data-qc]").length >= 2, "n=" + qa(w, "[data-qc]").length);
@@ -259,11 +259,13 @@ function goReview(w, tr) { w.eval("state.track='" + tr + "'; state.trackChosen=t
     const zhKey = w.eval("zhSets()[0].key");
     w.eval("state.track='zh'; openLesson({type:'vocabFlash', bank:'zh', setKey:'" + zhKey + "'});");
     check("E7 ZH flashcard: mo duoc, co chu Han + nut Lat the", !!q(w, "#flFlip") && txt(w, "#flFlip") !== "");
-    // E8: cham ZH 2 lan -> tot nghiep (streak 2, khong phai nac 5)
+    // E8: cham ZH 2 lan CACH QUANG -> tot nghiep (streak 2, khong phai nac 5); B1 (v332): dung lan 2 trong ngay CHUA TINH — lan 2 cung ngay khong tang streak.
     var r1 = w.eval("(function(){var s=zhSets()[0];var c=s.set.cards[0];var g=vocabFlashGradeZh(s.key+':'+0, 2, c, s.key, 0);return JSON.stringify({gained:g.gained, done:!!g.done});})()");
     var r2 = w.eval("(function(){var s=zhSets()[0];var c=s.set.cards[0];var g=vocabFlashGradeZh(s.key+':'+0, 2, c, s.key, 0);return JSON.stringify({gained:g.gained, done:!!g.done});})()");
     check("E8a ZH flashcard: danh gia 2 (nho tot) lan 1 -> tang nac, chua tot nghiep", JSON.parse(r1).gained === true && JSON.parse(r1).done === false, r1);
-    check("SUA 31/12 v332 B1 (phong thu tang ham): dung lan 2 trong ngay CHUA TINH — chi tinh khi cach quang; E8b ZH flashcard: danh gia 2 lan 2 -> lan 2 KHONG tinh (gained=false, done=false)", JSON.parse(r2).done === false && JSON.parse(r2).gained === false, r2);
+    check("E8b ZH flashcard: danh gia 2 lan 2 CUNG NGAY (B1) -> chua tinh, chua tot nghiep", JSON.parse(r2).gained === false && JSON.parse(r2).done === false, r2);
+    var r3 = w.eval("(function(){var s=zhSets()[0];var k=s.key+':'+0;state.zhHard[k].due=todayStr();var g=vocabFlashGradeZh(k, 2, s.set.cards[0], s.key, 0);return JSON.stringify({gained:g.gained, done:!!g.done});})()");
+    check("E8c ZH flashcard: danh gia 2 vao ngay hom sau (cach quang) -> tot nghiep (streak 2)", JSON.parse(r3).done === true, r3);
   })();
 
   // ================= F. P1.7 1 tu EN 1 muc trong buoi on =================
@@ -387,8 +389,11 @@ function goReview(w, tr) { w.eval("state.track='" + tr + "'; state.trackChosen=t
     var st3 = w.eval("gameSrsStatusFor('" + enW0 + "')");
     var st5 = w.eval("gameSrsStatusFor('" + enW1 + "')");
     check("J5a gameSrsStatusFor chua hoc -> 'Chua hoc'", st0 === "Chưa học", st0);
-    check("J5b gameSrsStatusFor box3 -> 'Nac nho 3/5'", st3.indexOf("Nấc nhớ 3/5") >= 0, st3);
-    check("J5c gameSrsStatusFor box5 -> 'Da thuoc ✓'", st5.indexOf("Đã thuộc ✓") >= 0, st5);
+    check("J5b gameSrsStatusFor box3 -> 'Nac nho 3/7' (P0-2: 7 nac)", st3.indexOf("Nấc nhớ 3/7") >= 0, st3);
+    check("J5c gameSrsStatusFor box5 -> 'On bao tri · Nac nho 5/7' (P0-1: nac 5 la bao tri, chua thuoc)", st5.indexOf("Ôn bảo trì") >= 0 && st5.indexOf("Nấc nhớ 5/7") >= 0, st5);
+    w.eval("state.cards['s0:1'] = {box:7, done:true, due:''}; saveState();");
+    var st5d = w.eval("gameSrsStatusFor('" + enW1 + "')");
+    check("J5d gameSrsStatusFor the done -> 'Đã thuộc ✓'", st5d === "Đã thuộc ✓", st5d);
   })();
 
   // ================= J6. Luyen Go e2e: tu roi -> ghi vao SRS =================

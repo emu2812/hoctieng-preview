@@ -340,8 +340,24 @@ var TC_PH_PAIRS = {
 };
 
 // ---------- 8. LỊCH ÔN, XP, THANG ĐIỂM, GHI CHÚ ----------
-var RB_INTERVALS = [1, 3, 7, 14, 30];
-var RB_SCHEDULE_TEXT = "1-3-7-14-30 ngày (lịch riêng của web)"; /* v306 (b): ghi nhan lich SRS la lich rieng cua web */
+/* P0-2 (02/01/2027): lich on gian cach mo rong tu 5 nac [1,3,7,14,30] thanh
+   7 nac [1,3,7,14,30,60,120] — the den nac 7 va tra loi dung khi toi han
+   cach quang (120 ngay) thi tot nghiep (done:true), khong on mai. Xem
+   vocabBoxJudge / advance / dueCards trong index.html. */
+var RB_INTERVALS = [1, 3, 7, 14, 30, 60, 120];
+var RB_SCHEDULE_TEXT = "1-3-7-14-30-60-120 ngày (lịch riêng của web)"; /* v306 (b): ghi nhan lich SRS la lich rieng cua web */
+/* P0-5 (02/01/2027): tach moc 80% thanh nguong rieng tung ngu canh — moi
+   nguong co ten + can cu rieng, khong dung chung mot so 0.8/80 khap noi.
+   TAT CA deu la chuan noi bo cua web (khong phai chuan IELTS/TOEIC/HSK/
+   TOPIK chinh thuc), tru khi ghi ro can cu khac. */
+var RB_GATE_PCT = 0.8; /* Cong chuong: goi y lam kiem tra cuoi chuong khi da xong 80% buoc hoc — chuan noi bo (v286 9/11; v274 chi goi y, khong khoa cung). */
+var RB_T5_PASS = 0.8; /* Kiem tra cuoi tuan Track 5: can tu 80% dung moi tinh qua — chuan noi bo. */
+var RB_PRON_PASS = 80; /* Phat am tu don EN/TC: diem AI (uoc luong) can tu 80/100 moi tinh dat — chuan noi bo; guong chi de nhin, khong gat cong. */
+var RB_ZH_PRON_PASS = 80; /* Phat am theo tu ZH: diem AI can tu 80/100 moi tinh dat — chuan noi bo. */
+var RB_ZH_PINYIN_PASS = 0.8; /* Buoc Pinyin ZH (bien dieu pha 3): can tu 80% dung moi tinh xong buoc — chuan noi bo. */
+var RB_DICT_CLASS_PCT = 0.8; /* Phan loai loi nghe-chep: chep dung >=80% ma chon sai dap an thi la loi paraphrase, duoi 80% thi la loi nghe — chuan noi bo. */
+var RB_REVIEW_FRESH_RATIO = 1 / 4; /* On tron: the moi = 1/4 so muc den han, tuc 20% phien (80% cu + 20% moi) — chuan noi bo. */
+var RB_MICRO_GOOD = 0.8; /* Danh gia micro-skill: ti le dung >=80% thi nhan "Tot" (duoi 50% "Yeu", giua la "Kha") — chi la nhan hien thi, khong phai cong qua. */
 var RB_XP_RULES = [
   { what: "Học xong một bài", xp: 10 },
   { what: "Làm lại một bài đã xong", xp: 5 },
@@ -372,11 +388,11 @@ var RB_BAND_TABLE = {
 };
 var RB_BAND_NOTE = "Band ước lượng, chỉ để tham khảo. Bảng đúng cho bài đủ 40 câu (bài ngắn được quy về 40 câu). Dưới Band 4,0: Đọc Học thuật khớp bảng IDP tới Band 2,5 và Đọc Tổng quát (GT) tới Band 3,0; Nghe dưới Band 4,0 cùng các hàng thấp hơn mốc IDP đã công bố là web ngoại suy. 0 câu đúng tính Band 1,0 vì Band 0 nghĩa là không làm bài."; /* v310 (SUA v306 (c)): chu thich 40 cau + IDP Reading Ai Cap co cong bo duoi 4,0 (Doc Hoc thuat toi 2,5, Doc GT toi 3,0) + ngoai suy phan con lai + 0 cau → 1,0 */
 var RB_GLOSSARY = [
-  { t: "Nấc nhớ", d: "Mỗi thẻ từ có 5 nấc nhớ, đúng thì lên nấc, đủ 5 nấc là thuộc hẳn." },
+  { t: "Nấc nhớ", d: "Mỗi thẻ từ có 7 nấc nhớ, đúng thì lên nấc; đủ 7 nấc rồi trả lời đúng khi tới hạn ôn bảo trì (120 ngày) thì thuộc hẳn. Từ nấc 5 trở đi là ôn bảo trì (30 → 60 → 120 ngày)." },
   { t: "Sổ lỗi sai", d: "Nơi gom mọi câu bạn làm sai để ôn lại sau, tới khi sửa xong mới thôi." },
   { t: "Chặng", d: "Một chặng là một đoạn đường học; bạn có thể học theo thứ tự hoặc nhảy tới chặng khác, bước nào bỏ qua sẽ gom vào 'Đã bỏ qua'." },
   { t: "CEFR +/−", d: "CEFR chỉ có 6 mức (A1–C2), không có mức +/− chính thức. Dấu +/− sau mức CEFR trong web là quy ước nội bộ: + là cuối dải của mức đó, − là đầu dải của mức đó (vd A1+ là cuối A1, B2− là đầu B2)." },
-  { t: "Ôn giãn cách", d: "Ôn giãn cách là ôn lại đúng lúc sắp quên, các lần ôn cách nhau xa dần: 1-3-7-14-30 ngày. Đây là lịch riêng của web." }, /* v306 (b) */
+  { t: "Ôn giãn cách", d: "Ôn giãn cách là ôn lại đúng lúc sắp quên, các lần ôn cách nhau xa dần: 1-3-7-14-30-60-120 ngày. Đây là lịch riêng của web." }, /* v306 (b) */
   { t: "IPA", d: "IPA là bảng ký hiệu phiên âm quốc tế: mỗi âm tiếng Anh có một ký hiệu riêng, viết giữa hai dấu gạch chéo như /i:/. Nhìn phiên âm là biết cách đọc một từ, kể cả từ bạn chưa gặp bao giờ." },
   { t: "Band", d: "Band là thang điểm của IELTS, từ 0 đến 9. Band càng cao nghĩa là tiếng Anh càng tốt." },
   { t: "Âm vị", d: "Âm vị là âm nhỏ nhất trong một từ. Ví dụ từ 'cat' có 3 âm vị: /k/, /æ/ và /t/. Máy chấm từng âm vị nghĩa là máy chấm riêng từng âm nhỏ đó, không chỉ nghe ra đúng từ hay không." },
@@ -122221,7 +122237,7 @@ function t5NextStep() {
     var doneLearn = 0; learn.forEach(function (id) { if (t5StepStatus(id) === "done") doneLearn++; });
     /* Xong 80% buoc hoc thi buoc goi y chuyen sang kiem tra cuoi tuan (nhu tcNextStep FIX-V32);
        kiem tra van bam duoc, chi chua phai buoc goi y — khong khoa cung. */
-    if (check && learn.length && doneLearn / learn.length >= 0.8 && t5StepStatus(check) === "open") return { id: check, meta: t5StepMeta(check) };
+    if (check && learn.length && doneLearn / learn.length >= RB_GATE_PCT && t5StepStatus(check) === "open") return { id: check, meta: t5StepMeta(check) };
     for (var j = 0; j < stg.steps.length; j++) {
       var id = stg.steps[j];
       if (t5StepStatus(id) === "open") return { id: id, meta: t5StepMeta(id) };
@@ -122255,7 +122271,7 @@ function t5DueCards() {
       var st = state.cards[key];
       if (!st) return;
       var box = st.box || 0;
-      if (box >= 5) return;
+      if (st.done || box > RB_INTERVALS.length) return; /* P0-1 (sua 02/01): the nac 7 chua tot nghiep van den han binh thuong — cap cu "box >= 7" loai mat the den han tot nghiep. */
       var due = st.due || "";
       if (!due || due <= t) out.push({ key: key, stepId: id, ci: i, card: c, box: box, due: due });
     });
@@ -122309,7 +122325,7 @@ function t5UndueHard() {
 /* Dem "da thuoc" T5 (nac >= 5, khoa "t5:") — C2 goi trong trackKnownCards89. */
 function t5KnownCount() {
   t5Norm();
-  return Object.keys(state.cards || {}).filter(function (k) { return k.indexOf("t5:") === 0 && (state.cards[k].box || 0) >= 5; }).length;
+  return Object.keys(state.cards || {}).filter(function (k) { return k.indexOf("t5:") === 0 && !!state.cards[k].done; }).length;
 }
 /* Dem den han T5 dang {hard, cards, pron, total} — C2 goi trong dueCountAll. */
 function t5DueCount() {

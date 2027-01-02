@@ -1,6 +1,9 @@
 /* Test dot phuong phap v97 (Giai doan 3 — methods-platform):
    - Flashcard co dien (moi): lat the + tu danh gia 4 muc, anh xa vao SRS
-     co san, giu luat tot nghiep box 5, giu lich 1-3-7-14-30.
+     co san, giu luat tot nghiep box 7 + done, giu lich 1-3-7-14-30-60-120.
+   - B4 (v332): tu danh gia SAU KHI lat the (g=2/3) ha ve 1 — KHONG tang nac.
+     M10/M11/M14 do hanh vi B4 nay; duong tang nac that la Kiem tra tri nho
+     (vocabFlashGrade97 truc tiep) — xem M14b.
    - Khoi "Phuong phap hoc goi y" trong bai tu vung EN (CHUA CO -> CO):
      nut Flashcard / Kiem tra tri nho / Lich on, gan dung bo tu nay.
    - SRS thich ung nhe DA CO SAN (khong code moi): dueHard sap fails giam
@@ -69,24 +72,24 @@ check("M9 lat the xong hien nghia + du 4 nut tu danh gia",
   !!q(w1, "#vocabMeaningBody") && txt(w1, "#vocabMeaningBody").indexOf(firstVi) >= 0 && qa(w1, "[data-flgrade]").length === 4,
   txt(w1, "#vocabMeaningBody").slice(0, 120));
 
-/* ---- Danh gia "Nho tot" (grade 2) tren the moi: +1 nac, hen +1 ngay ---- */
+/* ---- Danh gia "Nho tot" (grade 2) tren the moi: B4 ha ve 1 — GIU nac 0, hen mai ---- */
 const w2 = loadWindow();
 const t2 = w2.eval("todayStr()");
 w2.eval("openLesson({type:'vocabFlash', setIdx:0})");
 click(w2, "#flFlip");
 click(w2, '[data-flgrade="2"]');
 const st2 = w2.eval("state.cards['s0:0']");
-check("SUA 31/12 v332 B4: tu danh gia sau khi lat the (data-flgrade) KHONG con tang nac SRS (g=2/3 ha ve 1) — can Linh chot truoc khi gop; M10 Nho tot: the moi GIU nac 0, hen +1 ngay (chi hen lai, khong tang nac)",
+check("M10 Nho tot (B4): tu danh gia sau khi lat the KHONG tang nac — giu nac 0, hen mai",
   st2 && st2.box === 0 && st2.due === w2.eval("addDaysStr('" + t2 + "', 1)"), JSON.stringify(st2));
 
-/* ---- Danh gia "Rat de" (grade 3) tren the moi: +1 nac, lich thua 1 nac ---- */
+/* ---- Danh gia "Rat de" (grade 3) tren the moi: B4 ha ve 1 — GIU nac 0, hen mai ---- */
 const w3 = loadWindow();
 const t3 = w3.eval("todayStr()");
 w3.eval("openLesson({type:'vocabFlash', setIdx:0})");
 click(w3, "#flFlip");
 click(w3, '[data-flgrade="3"]');
 const st3 = w3.eval("state.cards['s0:0']");
-check("SUA 31/12 v332 B4: tu danh gia sau khi lat the KHONG con tang nac SRS (g=2/3 ha ve 1) — can Linh chot truoc khi gop; M11 Rat de: the moi GIU nac 0, hen +1 ngay (chi hen lai, khong tang nac)",
+check("M11 Rat de (B4): tu danh gia sau khi lat the KHONG tang nac — giu nac 0, hen mai",
   st3 && st3.box === 0 && st3.due === w3.eval("addDaysStr('" + t3 + "', 1)"), JSON.stringify(st3));
 
 /* ---- "Chua nho" (grade 0) tren the nac 2 den han: giu nac, hen mai ---- */
@@ -111,22 +114,45 @@ const st5 = w5.eval("state.cards['s0:0']");
 check("M13 Kho nho: the nac 2 GIU nac 2, hen mai",
   st5 && st5.box === 2 && st5.due === w5.eval("addDaysStr('" + t5 + "', 1)"), JSON.stringify(st5));
 
-/* ---- Chong tot nghiep som: the nac 4 + Rat de -> nac 5 (khong 6) ---- */
+/* ---- Chong tot nghiep som o FLASHCARD: the nac 4 + Rat de (B4 ha ve 1) -> GIU nac 4 ---- */
 const w6 = loadWindow();
+const t6 = w6.eval("todayStr()");
 w6.eval("state.cards['s0:0'] = {box:4, due: todayStr()}; saveState();");
 w6.eval("openLesson({type:'vocabFlash', setIdx:0})");
 click(w6, "#flFlip");
 click(w6, '[data-flgrade="3"]');
 const st6 = w6.eval("state.cards['s0:0']");
-check("SUA 31/12 v332 B4: tu danh gia sau khi lat the KHONG con tang nac SRS (g=2/3 ha ve 1) — can Linh chot truoc khi gop; M14 the nac 4 + Rat de GIU nac 4", st6 && st6.box === 4, JSON.stringify(st6));
+check("M14 the nac 4 + Rat de (B4) giu nac 4, hen mai", st6 && st6.box === 4 && st6.due === w6.eval("addDaysStr('" + t6 + "', 1)"), JSON.stringify(st6));
 
-/* ---- The da nac 5 khong vao phien; bo thuoc het thi bao ro ---- */
+/* ---- Duong tang nac that (Kiem tra tri nho — goi truc tiep vocabFlashGrade97):
+   grade 3 tren the nac 6 -> nac 7, hen +120 ngay; tren the nac 7 den han -> tot nghiep. ---- */
+const w6b = loadWindow();
+const t6b = w6b.eval("todayStr()");
+w6b.eval("state.cards['s0:0'] = {box:6, due: todayStr()}; saveState();");
+const r6b = w6b.eval("vocabFlashGrade97('s0:0', 3)");
+const st6b = w6b.eval("state.cards['s0:0']");
+check("M14b Kiem tra tri nho grade 3: nac 6 -> nac 7, hen +120 ngay",
+  r6b && r6b.box === 7 && !r6b.done && st6b && st6b.box === 7 && st6b.due === w6b.eval("addDaysStr('" + t6b + "', 120)"), JSON.stringify(st6b));
+w6b.eval("state.cards['s0:1'] = {box:7, due: todayStr()}; saveState();");
+const r6c = w6b.eval("vocabFlashGrade97('s0:1', 3)");
+const st6c = w6b.eval("state.cards['s0:1']");
+check("M14c Kiem tra tri nho grade 3: nac 7 den han tra loi dung -> tot nghiep (done)",
+  r6c && r6c.done === true && st6c && st6c.done === true && st6c.due === "", JSON.stringify(st6c));
+
+/* ---- The da tot nghiep (nac 7 + done) khong vao phien; bo thuoc het thi bao ro ---- */
 const w7 = loadWindow();
 const nCards = w7.eval("__CONTENT.vocab[0].cards.length");
-w7.eval("__CONTENT.vocab[0].cards.forEach(function (_, i) { state.cards['s0:' + i] = {box:5, due: addDaysStr(todayStr(), 30)}; }); saveState();");
+w7.eval("__CONTENT.vocab[0].cards.forEach(function (_, i) { state.cards['s0:' + i] = {box:7, done:true, due:''}; }); saveState();");
 w7.eval("openLesson({type:'vocabFlash', setIdx:0})");
-check("M15 bo thuoc het (toan nac 5) thi bao ro, khong crash",
+check("M15 bo thuoc het (toan nac 7 + done) thi bao ro, khong crash",
   appTxt(w7).indexOf("đã thuộc hết") >= 0, appTxt(w7).slice(0, 200));
+
+/* ---- P0-1: the nac 5 (on bao tri) VAN vao phien flashcard, hien Nấc 5/7 ---- */
+const w7b = loadWindow();
+w7b.eval("__CONTENT.vocab[0].cards.forEach(function (_, i) { state.cards['s0:' + i] = {box:5, due: todayStr()}; }); saveState();");
+w7b.eval("openLesson({type:'vocabFlash', setIdx:0})");
+check("M15b the nac 5 (on bao tri) van vao phien, hien Nấc nhớ: 5/7",
+  appTxt(w7b).indexOf("đã thuộc hết") < 0 && appTxt(w7b).indexOf("Nấc nhớ: 5/7") >= 0, appTxt(w7b).slice(0, 200));
 
 /* ---- Di het phien: tong ket dem dung so luong tung muc ---- */
 const w8 = loadWindow();
