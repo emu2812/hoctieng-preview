@@ -203,23 +203,25 @@
    "anchor": "zhStageSeq|ZH_?STAGES"
   },
   "t5_listen_lessons": {
-   "current": 17,
+   "current": 19,
    "label": "So bai Nghe hieu Track 5 (T5_LISTEN)",
    "old": [
     6,
     13,
-    14
+    14,
+    17
    ],
    "source": "vm",
    "anchor": "T5_LISTEN"
   },
   "t5_listen_qs": {
-   "current": 147,
+   "current": 158,
    "label": "So cau Nghe hieu Track 5",
    "old": [
     18,
     97,
-    120
+    120,
+    147
    ],
    "source": "vm",
    "anchor": "T5_LISTEN"
@@ -234,21 +236,23 @@
    "anchor": "pool"
   },
   "t5_vocab_cards": {
-   "current": 195,
+   "current": 211,
    "label": "So the tu vung Track 5",
    "old": [
     157,
-    180
+    180,
+    195
    ],
    "source": "vm",
    "anchor": "T5_VOCAB"
   },
   "t5_vocab_sets": {
-   "current": 11,
+   "current": 12,
    "label": "So bo tu vung Track 5 (T5_VOCAB)",
    "old": [
     9,
-    10
+    10,
+    11
    ],
    "source": "vm",
    "anchor": "T5_VOCAB"
@@ -331,10 +335,11 @@
    "anchor": "TC_?GRAMMAR"
   },
   "tc_listen": {
-   "current": 240,
+   "current": 242,
    "label": "So bai Nghe TC (TC_LISTEN)",
    "old": [
-    160
+    160,
+    240
    ],
    "source": "vm",
    "anchor": "TC_?LISTEN"
@@ -410,7 +415,7 @@
    "anchor": "VIDEO_?NEW"
   },
   "vocab_cards.en": {
-   "current": 13806,
+   "current": 13821,
    "label": "So the tu vung EN",
    "old": [
     8552,
@@ -418,7 +423,8 @@
     13785,
     13800,
     13801,
-    13798
+    13798,
+    13806
    ],
    "source": "vm",
    "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b|vocabCards"
@@ -437,7 +443,7 @@
    "anchor": "TC_?VOCAB|tcCards|__TCV"
   },
   "vocab_cards.tp": {
-   "current": 14268,
+   "current": 14270,
    "label": "So the tu vung TP",
    "old": [
     4865,
@@ -445,7 +451,8 @@
     8896,
     8916,
     10373,
-    14263
+    14263,
+    14268
    ],
    "source": "vm",
    "anchor": "TP_?VOCAB|tpCards"
@@ -464,10 +471,11 @@
    "anchor": "zhVocab|ZH_?VOCAB|zhCards"
   },
   "vocab_sets.en": {
-   "current": 574,
+   "current": 575,
    "label": "So bo tu vung EN (CONTENT.vocab)",
    "old": [
-    423
+    423,
+    574
    ],
    "source": "vm",
    "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b"
@@ -529,6 +537,6 @@
   }
  },
  "note": "Dang ky pin dem duy nhat cho test_p0_change_workflow.js (QT-40). Moi khoa: gia tri hien tai do tu runtime tren cay nhap (nguon vm) hoac tu file chuan duy nhat (nguon canonical); gia tri cu la cac pin literal cu — gap gia tri cu trong test la pin LECH (FAIL). So nho (<1000) chi tinh khi cung dong co tu khoa dem. So lon rieng biet (>=1000) tinh theo token so. Cac khoa danh dau object: so dem la DOI TUONG kiem, khong phai pin de di tru — chi ghi thong tin, khong FAIL.",
- "updated": "2026-12-31",
+ "updated": "2027-01-02",
  "version": 1
 }
