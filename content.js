@@ -19669,6 +19669,16 @@ const CONTENT = {
      "err": "Cách viết Anh-Mỹ là pediatrics (không có ae), Anh-Anh là paediatrics — đừng lẫn hai cách viết trong một bài. Nói a paediatrics ward, không nói a ward paediatrics — thứ tự danh từ ghép không đảo được."
     },
     {
+     "w": "pediatrics",
+     "ipa": "/ˌpiːdiˈætrɪks/",
+     "vi": "khoa nhi",
+     "col": "a pediatrics ward",
+     "ex": "Children are treated in pediatrics.",
+     "exv": "Trẻ em được điều trị ở khoa nhi.",
+     "use": "Danh từ chỉ khoa nhi; hay đi với a pediatrics ward. Dùng khi nói về bệnh viện.",
+     "err": "Cách viết Anh-Anh là paediatrics (có ae), Anh-Mỹ là pediatrics — đừng lẫn hai cách viết trong một bài. Nói a pediatrics ward, không nói a ward pediatrics — thứ tự danh từ ghép không đảo được."
+    },
+    {
      "w": "neurology",
      "ipa": "/nʊˈɹɑːlədʒi/",
      "vi": "khoa thần kinh",
@@ -19829,6 +19839,16 @@ const CONTENT = {
      "err": "Cách viết Anh-Mỹ là orthopedics (không có ae), Anh-Anh là orthopaedics — đừng lẫn hai cách viết trong một bài. Nói an orthopaedics doctor, không nói a orthopaedics doctor — orthopaedics bắt đầu bằng nguyên âm o nên dùng an."
     },
     {
+     "w": "orthopedics",
+     "ipa": "/ˌɔrθəˈpiːdɪks/",
+     "vi": "khoa chấn thương chỉnh hình",
+     "col": "an orthopedics doctor",
+     "ex": "An orthopedics doctor treats broken bones.",
+     "exv": "Bác sĩ chấn thương chỉnh hình điều trị gãy xương.",
+     "use": "Danh từ chỉ khoa chấn thương chỉnh hình; hay đi với an orthopedics doctor. Dùng khi nói về bệnh viện.",
+     "err": "Cách viết Anh-Anh là orthopaedics (có ae), Anh-Mỹ là orthopedics — đừng lẫn hai cách viết trong một bài. Nói an orthopedics doctor, không nói a orthopedics doctor — orthopedics bắt đầu bằng nguyên âm o nên dùng an."
+    },
+    {
      "w": "ophthalmology",
      "ipa": "/ˌɑːfθəlˈmɑːlədʒi/",
      "vi": "khoa mắt",
@@ -19847,6 +19867,16 @@ const CONTENT = {
      "exv": "Phòng khám phụ sản chăm sóc sức khỏe phụ nữ.",
      "use": "Danh từ chỉ khoa phụ sản; hay đi với a gynaecology clinic. Dùng khi nói về bệnh viện.",
      "err": "Cách viết Anh-Mỹ là gynecology (không có ae), Anh-Anh là gynaecology — đừng lẫn hai cách viết trong một bài. Nói a gynaecology clinic, không nói a clinic gynaecology — thứ tự danh từ ghép không đảo được."
+    },
+    {
+     "w": "gynecology",
+     "ipa": "/ˌɡaɪnəˈkɑlədʒi/",
+     "vi": "khoa phụ sản",
+     "col": "a gynecology clinic",
+     "ex": "A gynecology clinic cares for women's health.",
+     "exv": "Phòng khám phụ sản chăm sóc sức khỏe phụ nữ.",
+     "use": "Danh từ chỉ khoa phụ sản; hay đi với a gynecology clinic. Dùng khi nói về bệnh viện.",
+     "err": "Cách viết Anh-Anh là gynaecology (có ae), Anh-Mỹ là gynecology — đừng lẫn hai cách viết trong một bài. Nói a gynecology clinic, không nói a clinic gynecology — thứ tự danh từ ghép không đảo được."
     }
    ]
   },

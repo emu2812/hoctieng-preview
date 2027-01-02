@@ -674,10 +674,18 @@ function ttsAudioUrlRepo(text, lang) {
    ttsAudioFallback kiểm tra override TRƯỚC URL theo từ (ttsAudioUrlLocal).
    Hiện có: live TC_VOCAB đọc /laɪv/ "trực tiếp" (thẻ A1 đọc /lɪv/ "sống, ở" ở live.mp3);
    present TC_VOCAB đọc /prɪˈzent/ "trình bày" (thẻ A1 đọc /ˈprɛzənt/ "món quà" ở present.mp3).
-   File live__laiv.mp3 là bản gốc live.mp3 (đọc /laɪv/) giữ lại trước khi chép regen /lɪv/ đè lên. */
+   File live__laiv.mp3 là bản gốc live.mp3 (đọc /laɪv/) giữ lại trước khi chép regen /lɪv/ đè lên.
+   6 từ EN ([QĐ-0102-01]): thẻ Anh (bank en) phát file giọng Anh -gb.mp3 ở repo hoctieng-audio; thẻ Mỹ phát file mặc định theo tên từ. glamourous dùng chung file glamorous-gb.mp3. */
 var TTS_AUDIO_OVERRIDE = {
   "tc|live": "assets/audio/words/en/live__laiv.mp3",
-  "tc|present": "assets/audio/words/en/present__prizent.mp3"
+  "tc|present": "assets/audio/words/en/present__prizent.mp3",
+  "en|gynaecology": "https://emu2812.github.io/hoctieng-audio/words/en/gynaecology-gb.mp3",
+  "en|orthopaedics": "https://emu2812.github.io/hoctieng-audio/words/en/orthopaedics-gb.mp3",
+  "en|paediatrics": "https://emu2812.github.io/hoctieng-audio/words/en/paediatrics-gb.mp3",
+  "en|glacis": "https://emu2812.github.io/hoctieng-audio/words/en/glacis-gb.mp3",
+  "en|gaiety": "https://emu2812.github.io/hoctieng-audio/words/en/gaiety-gb.mp3",
+  "en|glamorous": "https://emu2812.github.io/hoctieng-audio/words/en/glamorous-gb.mp3",
+  "en|glamourous": "https://emu2812.github.io/hoctieng-audio/words/en/glamorous-gb.mp3"
 };
 function ttsAudioOverrideUrl(overrideKey) {
   if (!overrideKey) return "";
